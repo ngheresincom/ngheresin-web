@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resin hoa khô Phổ Cập – Nghề Resin</title>
+<meta name="description" content="Khóa học online Resin hoa khô Phổ Cập của Nghề Resin: 12 bài học, từ hoa khô đến khối epoxy, mở lần lượt từng bài.">
+<meta name="theme-color" content="#16120E">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="logo-xoay.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#16120E;--cream:#F7F2E7;--dim:rgba(247,242,231,.62);--dimmer:rgba(247,242,231,.4);--hair:rgba(247,242,231,.09);--card:rgba(247,242,231,.03);--y:#FDE02C;--green:#7FB38E;--red:#E58A7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.space{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.neb{position:absolute;border-radius:50%;filter:blur(80px)}
+.neb.a{left:-18%;top:0;width:60%;height:60%;background:radial-gradient(circle,rgba(253,224,44,.07),transparent 65%);animation:fa 60s ease-in-out infinite alternate}
+.neb.b{right:-14%;bottom:4%;width:52%;height:56%;background:radial-gradient(circle,rgba(154,98,51,.12),transparent 65%);animation:fb 75s ease-in-out infinite alternate}
+@keyframes fa{to{transform:translate(4%,-5%) scale(1.08)}}
+@keyframes fb{to{transform:translate(-5%,4%) scale(1.1)}}
+.shell{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:clamp(28px,6vh,56px) clamp(20px,5vw,32px) 72px}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--dim);font-size:14px;transition:color .16s}
+.back img{width:28px;height:28px}
+.back:hover{color:var(--y)}
+.kicker{margin:44px 0 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+h1{margin:0 0 14px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.lead{margin:0;color:var(--dim);font-size:15.5px;line-height:1.75;max-width:520px}
+.prog{display:flex;align-items:center;gap:14px;margin-top:26px}
+.bar{flex:1;height:4px;border-radius:99px;background:var(--hair);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .5s}
+.prog b{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:400;color:var(--dimmer);white-space:nowrap}
+.gate{margin-top:28px;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.gate p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.gate .err{color:var(--red)}
+.who{display:none;align-items:center;gap:10px;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.who.on{display:flex}
+.who button{background:none;border:0;padding:0;color:var(--dim);font-family:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.who button:hover{color:var(--y)}
+.player{display:none;margin-top:28px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;position:relative;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.player.on{display:block}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.now{display:none;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--dim)}
+.now.on{display:flex}
+.now .t{flex:1;color:var(--cream);font-weight:600}
+.now .pc{font-family:'IBM Plex Mono',monospace;font-size:12px}
+.sec{margin-top:clamp(48px,8vh,72px)}
+.head{display:flex;align-items:baseline;gap:14px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--hair)}
+.head h2{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+.head span{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer)}
+.list{list-style:none;margin:0;padding:0}
+.ep{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:14px 10px 14px 4px;border:0;border-bottom:1px solid var(--hair);background:none;color:inherit;text-align:left;transition:background .16s,padding-left .16s}
+.ep:not(:disabled):hover{background:var(--card);padding-left:12px}
+.ep:disabled{cursor:not-allowed}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim)}
+.ep.done .num{border-color:rgba(127,179,142,.5);color:var(--green)}
+.ep.active .num{background:var(--y);border-color:var(--y);color:#1B1714;font-weight:500}
+.ep.locked .num{color:var(--dimmer)}
+.ttl{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:rgba(247,242,231,.92);transition:color .16s}
+.ep.locked .ttl{color:var(--dimmer)}
+.ep:not(:disabled):hover .ttl{color:var(--y)}
+.sub{display:block;margin-top:2px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.02em;color:rgba(247,242,231,.5)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--dimmer);white-space:nowrap}
+.ep.next .badge,.ep.active .badge{border-color:rgba(253,224,44,.4);color:var(--y)}
+.ep.done .badge{border-color:rgba(127,179,142,.4);color:var(--green)}
+.badge svg{width:12px;height:12px}
+.num svg{width:14px;height:14px}
+ul.dots{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ul.dots li{position:relative;padding-left:20px;color:var(--dim);font-size:15px}
+ul.dots li::before{content:"";position:absolute;left:3px;top:.7em;width:6px;height:6px;border-radius:2px;background:var(--y)}
+details.qa{border-bottom:1px solid var(--hair)}
+details.qa summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:12px}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";color:var(--dimmer);font-weight:400;transition:transform .2s}
+details.qa[open] summary::after{transform:rotate(45deg);color:var(--y)}
+details.qa p{margin:0 0 16px;color:var(--dim);font-size:14.5px;line-height:1.75}
+.help{margin-top:clamp(48px,8vh,72px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.help p{margin:0;color:var(--dim);font-size:14.5px}
+.zalo{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--y);color:#1B1714;font-weight:700;font-size:14px;text-decoration:none;transition:transform .18s}
+.zalo:hover{transform:translateY(-2px)}
+.foot{margin-top:64px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer)}
+@media (max-width:600px){
+.shell{padding:24px 18px 56px}
+.kicker{margin-top:32px}
+.ep{grid-template-columns:30px minmax(0,1fr) auto;gap:11px;padding:13px 2px}
+.ep:not(:disabled):hover{padding-left:6px}
+.num{width:30px;height:30px}
+.ttl{font-size:14.5px}
+.badge .lbl{display:none}
+.badge{padding:5px 7px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="space" aria-hidden="true"><div class="neb a"></div><div class="neb b"></div></div>
+<div class="shell">
+
+<a class="back" href="toi-gian.html"><img src="logo-xoay.png" alt="" onerror="this.remove()">Nghề Resin</a>
+
+<header>
+<p class="kicker">Khóa học online · <span id="cnt">12</span> bài học</p>
+<h1>Resin hoa khô Phổ Cập</h1>
+<p class="lead">Học quy trình làm sản phẩm từ hoa khô đến khối epoxy. Cho bạn kiến thức căn bản nhưng vững vàng để bắt đầu.</p>
+<div class="prog"><div class="bar"><i id="barFill"></i></div><b id="progTxt">0/12 hoàn thành</b></div>
+<div class="gate" id="gate">
+  <p id="gateMsg">Đăng nhập bằng email Google bạn đã dùng khi mua khóa học để vào học.</p>
+  <div id="gBtn"></div>
+</div>
+<div class="who" id="who"><span id="whoTxt"></span><button type="button" id="logout">Đăng xuất</button></div>
+</header>
+
+<div class="player" id="player"></div>
+<div class="now" id="now"><span class="t" id="nowTitle"></span><span class="pc" id="nowPct">0%</span></div>
+
+<section class="sec">
+<div class="head"><h2>Bài học</h2><span>mở lần lượt</span></div>
+<ul class="list" id="list"></ul>
+</section>
+
+<section class="sec">
+<div class="head"><h2>Bạn sẽ học được</h2></div>
+<ul class="dots">
+<li>Làm khối hoa đơn giản, từ chọn hoa khô đến đổ khuôn</li>
+<li>Các cách xử lý bọt để khối resin trong</li>
+<li>Các cách đánh bóng để thành phẩm chỉn chu</li>
+</ul>
+</section>
+
+<section class="sec">
+<div class="head"><h2>Hỏi nhanh</h2></div>
+<details class="qa"><summary>Chưa biết gì về resin có học được không?</summary><p>Tất nhiên, khóa học hướng dẫn từ căn bản và những đúc kết kinh nghiệm qua nhiều lần sai.</p></details>
+<details class="qa"><summary>Học online thì mua vật liệu ở đâu?</summary><p>Mình đã chuẩn bị đầy đủ danh sách nguyên vật liệu, dụng cụ kèm link mua. Nếu cần, bên mình có cung cấp vật liệu cho bạn.</p></details>
+<details class="qa"><summary>Học xong có được hỗ trợ không?</summary><p>Bạn được hỗ trợ trong 3 tháng. Gặp lỗi khi làm, nhắn Zalo cho xưởng kèm ảnh sản phẩm.</p></details>
+</section>
+
+<div class="help"><p>Cần hỗ trợ khi học?</p><a class="zalo" href="https://zalo.me/0392961629" target="_blank" rel="noopener">Nhắn Zalo 0392 961 629</a></div>
+
+<footer class="foot"><span>© 2026 Nghề Resin</span></footer>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://embed.cloudflarestream.com/embed/sdk.latest.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var DONE_AT=0.9, TOKEN_KEY='nr_hoakho_gid';
+var tok=sessionStorage.getItem(TOKEN_KEY)||'';
+var lessons=[], cur=-1, sent={}, stream=null;
+/* Danh sách tên bài để hiện trước khi đăng nhập (máy chủ gửi danh sách thật sau khi đăng nhập) */
+var PREVIEW=['Vật liệu, dụng cụ và an toàn','Chọn và chuẩn bị hoa khô','Tỉ lệ pha resin','Khuôn và cách sắp hoa','Đổ lớp đầu tiên','Các cách xử lý bọt','Đổ các lớp tiếp theo','Tháo khuôn','Mài thô','Các cách đánh bóng','Lỗi thường gặp và cách sửa','Hoàn thiện và bảo quản'].map(function(t,i){return{n:i+1,title:'Bài '+(i+1)+' — '+t,done:false,unlocked:false};});
+
+function api(path,body){
+  return fetch(path,{method:body?'POST':'GET',headers:Object.assign({'Authorization':'Bearer '+tok},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){d._status=r.status;return d;});});
+}
+function gate(msg,isErr,showBtn){
+  $('gate').style.display='';$('gateMsg').textContent=msg;$('gateMsg').className=isErr?'err':'';
+  $('gBtn').style.display=showBtn===false?'none':'';
+}
+function signedIn(email){
+  $('gate').style.display='none';$('who').classList.add('on');$('whoTxt').textContent='Đang học với '+email;
+}
+function logout(){
+  tok='';sessionStorage.removeItem(TOKEN_KEY);lessons=[];cur=-1;stopPlayer();
+  $('who').classList.remove('on');gate('Đăng nhập bằng email Google bạn đã dùng khi mua khóa học để vào học.');render();
+  if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
+}
+function handle(d){
+  if(d._status===401){logout();gate('Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại nhé.',true);return false;}
+  if(d._status===403&&d.email&&!lessons.length){tok='';sessionStorage.removeItem(TOKEN_KEY);gate('Email '+d.email+' chưa có trong danh sách học viên. Nếu bạn đã mua khóa, nhắn Zalo cho xưởng để được thêm vào.',true);return false;}
+  return true;
+}
+function loadLessons(){
+  return api('/api/lessons').then(function(d){
+    if(!handle(d))return;
+    if(d.error){gate('Chưa tải được bài học: '+d.error,true,false);return;}
+    lessons=d.lessons;signedIn(d.email);render();
+  }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true,false);});
+}
+function onCredential(res){tok=res.credential;sessionStorage.setItem(TOKEN_KEY,tok);loadLessons();}
+
+/* Đăng nhập Google */
+function initGoogle(){
+  fetch('/api/config').then(function(r){return r.json();}).then(function(c){
+    if(!c.googleClientId){gate('Trang chưa cài đăng nhập Google (thiếu GOOGLE_CLIENT_ID).',true,false);return;}
+    (function wait(){
+      if(!(window.google&&google.accounts&&google.accounts.id))return setTimeout(wait,150);
+      google.accounts.id.initialize({client_id:c.googleClientId,callback:onCredential,auto_select:true});
+      google.accounts.id.renderButton($('gBtn'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:'vi'});
+      if(!tok)google.accounts.id.prompt();
+    })();
+  }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true,false);});
+}
+
+/* Trình phát Cloudflare Stream */
+function stopPlayer(){$('player').innerHTML='';$('player').classList.remove('on');$('now').classList.remove('on');stream=null;}
+function play(i){
+  var ep=lessons[i];if(!ep||!ep.unlocked)return;
+  cur=i;render();
+  $('now').classList.add('on');$('nowTitle').textContent=ep.title;$('nowPct').textContent='Đang lấy link…';
+  api('/api/play',{n:ep.n}).then(function(d){
+    if(!handle(d))return;
+    if(d.error){$('nowPct').textContent=d.error;return;}
+    var f=document.createElement('iframe');
+    f.src=d.iframe;f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;';f.allowFullscreen=true;
+    $('player').innerHTML='';$('player').appendChild(f);$('player').classList.add('on');$('nowPct').textContent='0%';
+    stream=Stream(f);
+    var n=ep.n;
+    stream.addEventListener('timeupdate',function(){
+      var dur=stream.duration,t=stream.currentTime;if(!dur)return;
+      var p=Math.min(1,t/dur);$('nowPct').textContent=Math.round(p*100)+'%';
+      if(p>=DONE_AT)complete(n);
+    });
+    stream.addEventListener('ended',function(){complete(n);});
+    $('player').scrollIntoView({behavior:'smooth',block:'start'});
+  }).catch(function(){$('nowPct').textContent='Lỗi mạng, bấm lại tên bài.';});
+}
+function complete(n){
+  if(sent[n])return;sent[n]=true;
+  api('/api/progress',{n:n}).then(function(d){
+    if(!handle(d))return;
+    if(d.lessons){lessons=d.lessons;render();}else{sent[n]=false;}
+  }).catch(function(){sent[n]=false;});
+}
+
+/* Danh sách bài */
+var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>';
+function render(){
+  var list=lessons.length?lessons:PREVIEW, total=list.length, dc=list.filter(function(e){return e.done;}).length;
+  $('cnt').textContent=total;$('progTxt').textContent=dc+'/'+total+' hoàn thành';
+  $('barFill').style.width=(total?dc/total*100:0)+'%';
+  var ul=$('list');ul.innerHTML='';
+  list.forEach(function(ep,i){
+    var un=ep.unlocked,done=ep.done,active=lessons.length&&i===cur;
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';
+    b.className='ep'+(done?' done':'')+(active?' active':'')+(!un?' locked':'')+(un&&!done&&!active?' next':'');
+    b.disabled=!un;
+    var badge=done?CHECK+'<span class="lbl">Đã xong</span>':active?PLAY+'<span class="lbl">Đang xem</span>':un?PLAY+'<span class="lbl">Xem</span>':LOCK+'<span class="lbl">Khóa</span>';
+    var sub=!lessons.length?'Đăng nhập để học':un?(done?'Có thể xem lại':'Sẵn sàng xem'):'Xem xong bài '+(ep.n-1)+' để mở';
+    b.innerHTML='<span class="num">'+(done?CHECK:(un?ep.n:LOCK))+'</span><span><span class="ttl"></span><span class="sub">'+sub+'</span></span><span class="badge">'+badge+'</span>';
+    b.querySelector('.ttl').textContent=ep.title;
+    b.addEventListener('click',function(){play(i);});
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+$('logout').addEventListener('click',logout);
+render();initGoogle();
+if(tok)loadLessons();
+})();
+</script>
+</body>
+</html>

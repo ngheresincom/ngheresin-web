@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/khoa-hoa-kho.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Referrer-Policy = "strict-origin-when-cross-origin"

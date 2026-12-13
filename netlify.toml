@@ -1,3 +1,4 @@
+# Netlify: các trang web nằm trong thư mục public/, hàm máy chủ trong netlify/functions/
 [build]
   publish = "public"
   functions = "netlify/functions"
@@ -5,8 +6,23 @@
 [functions]
   node_bundler = "esbuild"
 
+# Trang khóa học không được lưu đệm, để luôn lấy bản mới nhất
 [[headers]]
   for = "/khoa-hoa-kho.html"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "no-store"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Các trang cũ đã bỏ: chuyển về trang chủ mới
+[[redirects]]
+  from = "/toi-gian.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/san-pham.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/hoi-dap.html"
+  to = "/"
+  status = 301

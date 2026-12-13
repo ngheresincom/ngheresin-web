@@ -1,154 +1,94 @@
-# Khóa học online bảo mật – Nghề Resin (bản Cloudflare Stream)
+# Khóa học online bảo mật – Nghề Resin (Cloudflare Stream)
 
-Bản này thay Bunny Stream bằng **Cloudflare Stream**. Trang khóa học, đăng nhập Google, danh sách học viên, khóa bài theo thứ tự và tiến độ lưu trên máy chủ vẫn như cũ.
-
-Khi học viên bấm vào một bài:
+Trang `khoa-hoa-kho.html` không chứa link video nào. Khi học viên bấm vào một bài:
 
 1. Trình duyệt gửi "vé đăng nhập Google" lên máy chủ Netlify.
-2. Máy chủ kiểm tra chữ ký của Google, rồi xem email có trong danh sách đã mua không và bài đó đã được mở chưa (phải xem xong bài trước).
-3. Đủ điều kiện thì máy chủ ký ra một link Cloudflare Stream **hết hạn sau 5 phút** và gửi về. Video đã bật "bắt buộc link có chữ ký", nên mã video trần hay link hết hạn đều không xem được.
-4. Trình phát báo khi học viên xem tới 90%. Máy chủ kiểm tra lại rồi mới ghi "đã xong" và mở bài kế tiếp. Tiến độ lưu **trên máy chủ** (Netlify Blobs).
-
-> **Khóa ký (signing key) là bí mật.** Không gửi nó qua chat (kể cả cho Claude), email, Zalo, và không lưu vào file đưa lên GitHub. Chỉ dán vào Netlify.
+2. Máy chủ kiểm tra chữ ký của Google. Sau đó máy chủ xem email có trong danh sách đã mua không, và bài này đã được mở chưa (phải xem xong bài trước).
+3. Nếu đủ điều kiện, máy chủ xin Cloudflare một link xem **hết hạn sau 5 phút** rồi gửi về trình duyệt. Chia sẻ link này cho người khác cũng không dùng được lâu.
+4. Tiến độ học được lưu **trên máy chủ** (Netlify Blobs), nên không ai mở khóa bài bằng cách sửa trình duyệt được.
 
 ## Trong thư mục này có gì
 
 | File | Việc nó làm |
 |---|---|
-| `public/khoa-hoa-kho.html` | Trang khóa học (đăng nhập Google, danh sách bài, trình phát Cloudflare) |
-| `netlify/lib/course.mjs` | **Danh sách bài + mã video Cloudflare**, cùng phần xác minh Google, kiểm tra quyền và ký link |
-| `netlify/functions/*.mjs` | 4 hàm máy chủ: `/api/config`, `/api/lessons`, `/api/play`, `/api/progress` |
-| `scripts/cloudflare-setup.mjs` | Chạy một lần trên máy bạn: khóa từng video và tạo signing key |
+| `public/khoa-hoa-kho.html` | Trang khóa học (đăng nhập Google, danh sách bài, trình phát) |
+| `public/index.html` | Trang chủ (bản tối giản), nút "Resin hoa khô Phổ Cập" dẫn sang trang khóa học |
+| `netlify/lib/course.mjs` | **Danh sách bài + mã video**, xác minh Google, kiểm tra quyền, ký link |
+| `netlify/functions/*.mjs` | Các hàm máy chủ: `/api/config`, `/api/lessons`, `/api/play`, `/api/progress`, `/api/admin-lock` |
 | `netlify.toml`, `package.json` | Cấu hình cho Netlify |
 
-**Chép thêm vào thư mục `public/`:** các file website cũ (index.html, san-pham.html, hoi-dap.html, thư mục images, robots.txt, sitemap.xml), file `toi-gian.html` (lấy từ bộ cũ) và file logo `logo-xoay.png`. Thiếu logo thì trang vẫn chạy, chỉ không hiện hình logo ở góc trên.
+Trang chủ cũ, trang sản phẩm và trang hỏi đáp đã bỏ. Ai mở link cũ (`/san-pham.html`, `/hoi-dap.html`, `/toi-gian.html`) sẽ được tự chuyển về trang chủ mới. Mọi ảnh đã nằm sẵn trong file, không cần thư mục images.
 
 ---
 
-## Bước 1 – Tạo tài khoản Cloudflare và mua Stream
+## Bước 1 – Cloudflare Stream (nơi chứa video)
 
-1. Vào **dash.cloudflare.com**, bấm **Sign up**, đăng ký bằng email `ngheresin.com@gmail.com`. Xác nhận email.
-2. Ở menu bên trái, mở **Stream** (có thể nằm trong nhóm **Media**).
-3. Bấm mua gói Stream và nhập thẻ thanh toán. Gói tính theo số phút video lưu trữ và số phút được xem, không tính theo dung lượng file.
+1. Đăng ký tại dash.cloudflare.com bằng ngheresin.com@gmail.com và xác nhận email.
+2. Ở menu trái, chọn **Stream** (có thể nằm trong mục *Media*). Mua gói Stream: nhỏ nhất là $5 cho 1.000 phút lưu trữ, đủ cho 12 bài. Lượt xem tính thêm $1 cho mỗi 1.000 phút được xem. Thanh toán bằng thẻ Visa/Mastercard.
+3. Bấm **Upload** và kéo 12 file video vào. Chờ đến khi mỗi video hiện trạng thái *Ready*.
+4. Bấm vào từng video và chép **Video ID** (chuỗi 32 ký tự). Mở `netlify/lib/course.mjs`, thay `THAY-MA-VIDEO-1` … `THAY-MA-VIDEO-12` bằng các mã đó, rồi sửa tên bài nếu cần. Có thể ghi độ dài bài vào `minutes` (ví dụ `minutes: 14`). Khi đó máy chủ chỉ tính "đã xong" nếu học viên đã mở bài ít nhất 60% thời lượng ấy.
+5. Lấy **Customer code**: mở một video, xem phần link nhúng (Embed). Link có dạng `https://customer-XXXXXXXX.cloudflarestream.com/...`. Phần `XXXXXXXX` chính là Customer code.
+6. Lấy **Account ID**: nằm ở trang tổng quan tài khoản (cột phải, mục *Account ID*). Bạn cũng có thể chép nó từ thanh địa chỉ trình duyệt: `dash.cloudflare.com/<Account ID>/...`.
+7. Tạo **API Token**:
+   - Bấm biểu tượng người dùng (góc phải) → **My Profile → API Tokens → Create Token → Create Custom Token**.
+   - Đặt tên: `ngheresin-stream`.
+   - Permissions: chọn **Account → Stream → Edit**.
+   - Bấm **Continue → Create Token**, rồi chép token. Token **chỉ hiện một lần**, nên lưu lại cẩn thận và giữ bí mật.
 
-## Bước 2 – Tải 12 video lên và lấy mã video
+## Bước 2 – Google Client ID (đăng nhập Google)
 
-1. Trong **Stream**, bấm **Upload** (hoặc kéo thả file vào trang). Tải lần lượt 12 video.
-2. Chờ đến khi video báo **Ready** (sẵn sàng).
-3. Bấm vào từng video và chép **Video ID** (còn gọi là UID, một chuỗi 32 ký tự chữ và số).
-4. Mở file `netlify/lib/course.mjs` bằng Notepad (Windows) hoặc TextEdit (Mac). Thay `THAY-MA-VIDEO-1` ... `THAY-MA-VIDEO-12` bằng 12 mã video, giữ nguyên dấu ngoặc kép. Sửa tên bài nếu cần.
-5. Nếu muốn, thêm độ dài bài, ví dụ `{ n: 1, title: "...", video: "...", minutes: 14 },`. Khi có `minutes`, máy chủ chỉ tính "đã xong" khi học viên đã mở bài ít nhất 60% thời lượng đó.
-
-Mã video không phải bí mật: sau Bước 4 không ai xem được video chỉ bằng mã.
-
-## Bước 3 – Tạo API Token (để chạy script cài đặt)
-
-1. Ở góc trên bên phải, bấm vào biểu tượng tài khoản → **My Profile** → **API Tokens** → **Create Token**.
-2. Chọn **Create Custom Token**:
-   - Token name: `Nghe Resin Stream`.
-   - Permissions: **Account** → **Stream** → **Edit**.
-   - Account Resources: chọn tài khoản của bạn.
-3. Bấm **Continue to summary** → **Create Token**, rồi chép token (chỉ hiện một lần).
-4. Chép thêm **Account ID**: nằm ở cột bên phải trang chủ tài khoản hoặc trang Stream.
-
-## Bước 4 – Chạy script: khóa video và tạo signing key
-
-Cloudflare chưa có nút trên giao diện để bật "bắt buộc link có chữ ký" cho từng video hay tạo signing key, nên script này làm hộ qua API của Cloudflare.
-
-1. Cài **Node.js** bản LTS từ nodejs.org (bấm Next đến hết).
-2. Mở cửa sổ lệnh ngay trong thư mục này:
-   - Windows: mở thư mục, bấm vào thanh địa chỉ, gõ `cmd` rồi Enter.
-   - Mac: chuột phải vào thư mục → **New Terminal at Folder**.
-3. Gõ lệnh sau rồi Enter:
-   ```
-   node scripts/cloudflare-setup.mjs
-   ```
-4. Script hỏi lần lượt, bạn dán vào rồi Enter:
-   - **Account ID** và **API Token** ở Bước 3.
-   - **Tên miền được phép phát video**: Enter để giữ `ngheresin.com,www.ngheresin.com`, hoặc thêm tên miền `....netlify.app` của bạn, cách nhau bằng dấu phẩy.
-   - **Tạo signing key mới?** Gõ `c` (có).
-5. Script đánh dấu ✓ cho từng bài đã khóa, rồi in ra 3 dòng:
-   - `CF_STREAM_CUSTOMER_CODE`
-   - `CF_STREAM_KEY_ID`
-   - `CF_STREAM_KEY_PEM` (rất dài, đây là khóa bí mật)
-
-   Để nguyên cửa sổ này, chép thẳng từng giá trị vào Netlify ở Bước 6. Cloudflare chỉ hiện khóa một lần; nếu lỡ đóng cửa sổ, chạy lại script và gõ `c` để tạo khóa mới.
-6. Xong việc, nên xóa API Token ở Bước 3 (My Profile → API Tokens → Delete).
-
-Sau này tải thêm video mới thì dán mã vào `course.mjs` rồi chạy lại script, lần này gõ `k` (không) ở câu hỏi signing key.
-
-## Bước 5 – Google Client ID (đăng nhập Google)
-
-Nếu đã làm bước này cho bản Bunny thì giữ nguyên Client ID cũ, bỏ qua bước này.
-
-1. Vào console.cloud.google.com, tạo một dự án mới (ví dụ "Nghe Resin").
+1. Vào console.cloud.google.com và tạo dự án mới, ví dụ "Nghe Resin".
 2. Vào **APIs & Services → OAuth consent screen**:
-   - Chọn **External**, điền tên app "Nghề Resin" và email ngheresin.com@gmail.com.
-   - Bấm **Publish app** (chuyển sang "In production"). Nếu không, chỉ những email được thêm làm người thử mới đăng nhập được.
+   - Chọn **External**.
+   - Điền tên app "Nghề Resin" và email ngheresin.com@gmail.com.
+   - Bấm **Publish app**.
 3. Vào **Credentials → Create credentials → OAuth client ID**:
    - Loại: **Web application**.
-   - **Authorized JavaScript origins** gồm:
-     - `https://ngheresin.com`
-     - `https://www.ngheresin.com`
-     - `https://<tên-site>.netlify.app`
+   - **Authorized JavaScript origins**: thêm `https://ngheresin.com`, `https://www.ngheresin.com` và `https://<tên-site>.netlify.app`.
 4. Chép **Client ID** (kết thúc bằng `.apps.googleusercontent.com`).
 
-## Bước 6 – Đưa lên Netlify
+## Bước 3 – Đưa lên Netlify qua GitHub
 
-Cách "kéo thả thư mục" chỉ đăng web tĩnh, **không chạy được** hàm máy chủ. Chọn một trong hai cách dưới.
-
-### Cách A – Qua GitHub (dễ cho lần sau)
+Cách kéo-thả thư mục **không chạy được** hàm máy chủ, nên cần dùng GitHub:
 
 1. Tạo tài khoản github.com, bấm **New repository**, đặt tên `ngheresin-web`, chọn **Private**.
-2. Bấm **uploading an existing file**. Kéo **toàn bộ nội dung** thư mục này vào: `public`, `netlify`, `scripts`, `netlify.toml`, `package.json`, `HUONG-DAN.md`. **Không** kéo thư mục `node_modules` (nếu có). Bấm **Commit changes**.
-3. Trên Netlify, mở site của bạn → **Site configuration → Build & deploy → Link repository**, chọn GitHub, chọn `ngheresin-web`. Netlify tự đọc `netlify.toml`.
-
-### Cách B – Netlify CLI (không cần GitHub)
-
-Trong cửa sổ lệnh mở ở thư mục này (như Bước 4), gõ lần lượt:
-```
-npm install
-npm install -g netlify-cli
-netlify login
-netlify link
-netlify deploy --prod
-```
-`netlify login` mở trình duyệt để bạn tự đăng nhập Netlify. `netlify link` hỏi site nào, chọn site ngheresin của bạn.
-
-### Điền biến môi trường
-
-Vào **Site configuration → Environment variables**:
+2. Bấm **uploading an existing file** và kéo toàn bộ nội dung thư mục này vào (`public`, `netlify`, `netlify.toml`, `package.json`, …). Sau đó bấm **Commit**.
+3. Trên Netlify, vào site của bạn → **Site configuration → Build & deploy → Link repository** → chọn GitHub → chọn `ngheresin-web`.
+4. Vào **Site configuration → Environment variables** và thêm các biến sau:
 
 | Tên biến | Giá trị |
 |---|---|
-| `GOOGLE_CLIENT_ID` | Client ID ở Bước 5 |
-| `CF_STREAM_CUSTOMER_CODE` | Dòng thứ nhất script in ra |
-| `CF_STREAM_KEY_ID` | Dòng thứ hai script in ra |
-| `CF_STREAM_KEY_PEM` | Dòng thứ ba script in ra (bí mật, dán nguyên cả chuỗi dài) |
-| `BUYER_EMAILS` | Email học viên đã mua, cách nhau bởi dấu phẩy: `an@gmail.com, binh@gmail.com` |
-| `ADMIN_EMAILS` | Email của bạn, để xem mọi bài không cần theo thứ tự: `ngheresin.com@gmail.com` |
+| `GOOGLE_CLIENT_ID` | Client ID ở Bước 2 |
+| `CF_ACCOUNT_ID` | Account ID ở Bước 1 |
+| `CF_API_TOKEN` | API Token ở Bước 1 (giữ bí mật) |
+| `CF_CUSTOMER_CODE` | Customer code ở Bước 1 (chỉ phần `XXXXXXXX`) |
+| `BUYER_EMAILS` | Email học viên đã mua, cách nhau bởi dấu phẩy |
+| `ADMIN_EMAILS` | Email của bạn: `ngheresin.com@gmail.com` |
 
-**Xóa** các biến cũ `BUNNY_LIBRARY_ID` và `BUNNY_TOKEN_KEY` nếu còn.
+5. Vào **Deploys → Trigger deploy → Deploy site**.
 
-Rồi vào **Deploys → Trigger deploy → Deploy site** (với Cách B thì chạy lại `netlify deploy --prod`).
+## Bước 4 – Khóa video (làm một lần, rất quan trọng)
+
+Mặc định, ai có mã video Cloudflare cũng xem được. Để khóa lại:
+
+1. Mở `https://ngheresin.com/khoa-hoa-kho.html` và đăng nhập bằng **email admin**.
+2. Bấm nút **"Khóa tất cả video"** ở dòng "Đang học với …". Nút này chỉ admin mới thấy.
+3. Khi nút báo **"Đã khóa 12/12 video"** là xong. Từ đây video chỉ xem được qua link có chữ ký.
+
+Khi tải thêm video mới hoặc thay video, nhớ bấm lại nút này.
 
 ## Hằng ngày: thêm học viên mới
 
-Vào Netlify → **Environment variables** → sửa `BUYER_EMAILS`, thêm email mới vào cuối. Sau đó vào **Deploys → Trigger deploy** để áp dụng (khoảng 1 phút).
+Vào Netlify → **Environment variables**, sửa `BUYER_EMAILS` và thêm email mới. Sau đó vào **Deploys → Trigger deploy** (mất khoảng 1 phút).
 
 ## Kiểm tra sau khi đăng
 
-1. Mở `https://ngheresin.com/khoa-hoa-kho.html`, đăng nhập bằng email admin. Bấm bài 1, video phải chạy.
-2. Đăng nhập bằng một email không có trong danh sách. Trang phải báo "chưa có trong danh sách học viên".
-3. Đăng nhập bằng email học viên. Chỉ bài 1 mở; xem tới 90% thì bài 2 tự mở. Đăng nhập lại trên máy khác, tiến độ vẫn còn.
-4. Kiểm tra link hết hạn: trên máy tính, chuột phải vào khung video → **Inspect** (Kiểm tra), tìm thẻ `iframe` và chép link dạng `https://customer-....cloudflarestream.com/<chuỗi dài>/iframe`. Đợi hơn 5 phút rồi dán link đó vào tab mới: phải báo lỗi, không phát được.
-5. Kiểm tra mã video trần: mở `https://customer-<CF_STREAM_CUSTOMER_CODE>.cloudflarestream.com/<một mã video>/iframe`. Phải báo lỗi, không phát được.
-
-Nếu bước 1 báo lỗi, vào Netlify → **Logs → Functions** → `play` để xem lỗi. Hay gặp nhất: dán thiếu một phần `CF_STREAM_KEY_PEM`, hoặc tên miền chưa có trong danh sách ở Bước 4.
+- Đăng nhập bằng email admin và bấm bài 1: video phải chạy.
+- Đăng nhập bằng một email không có trong danh sách: trang phải báo "chưa có quyền học".
+- Trong Cloudflare, mở video và thử link xem công khai: sau khi khóa, link đó phải bị từ chối.
 
 ## Giới hạn cần biết
 
 - Không hệ thống nào chặn được việc quay màn hình. Link ký chỉ chặn việc **chia sẻ link** và **tải file gốc**.
-- Một email có thể bị dùng chung nếu học viên đưa mật khẩu Google cho người khác (hiếm, vì đó là tài khoản cá nhân của họ).
-- Phiên đăng nhập Google kéo dài khoảng 1 giờ. Hết hạn, trang tự hiện lại nút đăng nhập.
-- Nếu video đứng lâu rồi bấm phát tiếp mà báo lỗi, bấm lại tên bài để lấy link mới.
+- Nếu link hết hạn giữa lúc đang xem, trang tự xin link mới và phát tiếp từ chỗ đang xem.
+- Cách xin token này phù hợp với dưới khoảng 1.000 lượt mở bài mỗi ngày. Nếu khóa học đông hơn thế, hãy nhắn để chuyển sang tự ký bằng khóa riêng.

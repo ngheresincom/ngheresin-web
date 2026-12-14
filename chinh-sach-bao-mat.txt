@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chính sách bảo mật – Nghề Resin</title>
+<meta name="description" content="Nghề Resin thu thập, sử dụng và bảo vệ thông tin của học viên như thế nào khi đăng nhập, đăng ký và học online trên ngheresin.com.">
+<meta name="theme-color" content="#16120E">
+<link rel="icon" type="image/png" href="logo-xoay.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#16120E;--cream:#F7F2E7;--dim:rgba(247,242,231,.66);--dimmer:rgba(247,242,231,.4);--hair:rgba(247,242,231,.09);--card:rgba(247,242,231,.03);--y:#FDE02C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.7 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--y);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.shell{max-width:680px;margin:0 auto;padding:clamp(28px,6vh,56px) clamp(20px,5vw,32px) 72px}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--dim);font-size:14px}
+.back img{width:28px;height:28px}
+.back:hover{color:var(--y)}
+.kicker{margin:44px 0 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+h1{margin:0 0 14px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+.lead{margin:0;color:var(--dim);font-size:15.5px}
+.date{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+h2{margin:44px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--hair);font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+p{margin:0 0 12px;color:var(--dim);font-size:15px}
+ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:9px}
+li{position:relative;padding-left:20px;color:var(--dim);font-size:15px}
+li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--y)}
+b{color:var(--cream);font-weight:600}
+.box{margin-top:16px;padding:16px 18px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.box p:last-child{margin:0}
+.foot{margin-top:64px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer)}
+</style>
+</head>
+<body>
+<div class="shell">
+<a class="back" href="/"><img src="logo-xoay.png" alt="" onerror="this.remove()">Nghề Resin</a>
+
+<p class="kicker">Nghề Resin · ngheresin.com</p>
+<h1>Chính sách bảo mật</h1>
+<p class="lead">Trang này nói rõ Nghề Resin thu thập thông tin gì khi bạn đăng nhập, đăng ký và học các khóa học online trên ngheresin.com, dùng vào việc gì và bạn có thể yêu cầu xem, sửa hoặc xóa thông tin ra sao.</p>
+<p class="date">Có hiệu lực từ ngày 14/12/2026</p>
+
+<h2>1. Thông tin chúng tôi thu thập</h2>
+<ul>
+<li><b>Email của bạn.</b> Khi bạn bấm “Đăng nhập bằng Google”, Google gửi cho chúng tôi địa chỉ email đã xác minh và tên hiển thị của tài khoản. Chúng tôi chỉ lưu email, không lưu tên, ảnh hay danh bạ, và không bao giờ nhận được mật khẩu Google của bạn. Nếu bạn đăng nhập bằng mã gửi qua email, chúng tôi lưu email bạn nhập.</li>
+<li><b>Thông tin đăng ký khóa học.</b> Mã đăng ký (bắt đầu bằng HK), học phí, trạng thái chuyển khoản và các mốc thời gian (lúc đăng ký, lúc bạn báo đã chuyển, lúc kích hoạt).</li>
+<li><b>Thông tin chuyển khoản.</b> Bạn chuyển khoản trực tiếp vào tài khoản ngân hàng của Nghề Resin qua ứng dụng ngân hàng của bạn. Chúng tôi không nhận và không lưu số thẻ, mật khẩu hay mã OTP. Chúng tôi chỉ thấy thông tin giao dịch tiền vào như mọi chủ tài khoản: số tiền, nội dung chuyển khoản, thời gian và tên người chuyển do ngân hàng hiển thị.</li>
+<li><b>Tiến độ học.</b> Những bài bạn đã xem xong, để mở bài tiếp theo và giữ tiến độ khi bạn đổi máy.</li>
+<li><b>Phiên đăng nhập.</b> Một mã đăng nhập được lưu trong trình duyệt của bạn (localStorage) tối đa 30 ngày, để bạn không phải đăng nhập lại mỗi lần. Bấm “Đăng xuất” để xóa mã này.</li>
+</ul>
+<p>Trang khóa học không dùng cookie quảng cáo và không theo dõi bạn trên các trang web khác.</p>
+
+<h2>2. Chúng tôi dùng thông tin để làm gì</h2>
+<ul>
+<li>Cho bạn đăng nhập và nhận ra bạn là học viên của khóa nào.</li>
+<li>Tạo mã chuyển khoản riêng, đối chiếu tiền đã nhận và kích hoạt khóa học cho bạn.</li>
+<li>Gửi email cần thiết cho việc học: mã đăng nhập, thông báo đã kích hoạt khóa học.</li>
+<li>Ghi lại tiến độ học và hỗ trợ bạn khi gặp lỗi.</li>
+</ul>
+<p>Chúng tôi không bán, cho thuê hay trao đổi thông tin của bạn, và không dùng email của bạn để gửi quảng cáo khi bạn chưa đồng ý.</p>
+
+<h2>3. Dịch vụ bên thứ ba chúng tôi sử dụng</h2>
+<p>Để web hoạt động, một phần thông tin đi qua các dịch vụ sau. Mỗi dịch vụ chỉ nhận phần cần cho việc của nó:</p>
+<ul>
+<li><b>Google:</b> xác minh khi bạn đăng nhập bằng Google. Phông chữ của trang cũng được tải từ Google Fonts.</li>
+<li><b>Netlify:</b> nơi chạy web và lưu dữ liệu tài khoản, đăng ký và tiến độ học.</li>
+<li><b>Cloudflare Stream:</b> phát video bài học. Mỗi lần bạn xem, web tạo một đường dẫn video có thời hạn ngắn, để chỉ học viên đã kích hoạt mới xem được.</li>
+<li><b>Resend:</b> gửi mã đăng nhập và email thông báo, khi tính năng này được bật.</li>
+<li><b>SePay:</b> nếu được bật, SePay báo cho web biết khi có tiền vào tài khoản nhận học phí (số tiền, nội dung, thời gian), để khóa học được kích hoạt tự động.</li>
+</ul>
+
+<h2>4. Lưu trữ và bảo vệ</h2>
+<p>Dữ liệu được truyền qua kết nối mã hóa HTTPS. Chỉ quản trị viên của Nghề Resin xem được danh sách học viên và đăng ký. Video không có đường dẫn công khai cố định.</p>
+<p>Chúng tôi giữ thông tin trong thời gian bạn còn quyền học, hoặc cho đến khi bạn yêu cầu xóa. Thông tin giao dịch có thể được giữ lâu hơn nếu cần cho sổ sách kế toán.</p>
+
+<h2>5. Quyền của bạn</h2>
+<p>Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin của mình bất cứ lúc nào. Xóa tài khoản sẽ xóa cả tiến độ học và quyền vào khóa học. Bạn cũng có thể gỡ quyền của Nghề Resin trong phần quản lý tài khoản Google của bạn (mục Bảo mật, phần ứng dụng bên thứ ba).</p>
+
+<h2>6. Liên hệ</h2>
+<div class="box">
+<p>Email: <a href="mailto:ngheresin.com@gmail.com">ngheresin.com@gmail.com</a></p>
+<p>Zalo: <a href="https://zalo.me/0392961629" target="_blank" rel="noopener">0392 961 629</a></p>
+</div>
+<p style="margin-top:16px">Khi chính sách này thay đổi, chúng tôi cập nhật trên trang này và ghi lại ngày có hiệu lực ở đầu trang.</p>
+
+<footer class="foot">© 2026 Nghề Resin</footer>
+</div>
+</body>
+</html>

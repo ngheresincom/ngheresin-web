@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị khóa Hoa khô – Nghề Resin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="logo-xoay.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#16120E;--cream:#F7F2E7;--dim:rgba(247,242,231,.62);--dimmer:rgba(247,242,231,.4);--hair:rgba(247,242,231,.09);--card:rgba(247,242,231,.03);--y:#FDE02C;--green:#7FB38E;--red:#E58A7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+a{color:var(--y)}
+.shell{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+h1{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--dimmer);font-family:'IBM Plex Mono',monospace;font-size:12px}
+.top .sp{flex:1}
+.card{margin-top:22px;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.card h2{margin:0 0 4px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+.card>p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:12.5px;color:var(--dimmer)}
+.f{padding:9px 12px;border-radius:10px;border:1px solid rgba(247,242,231,.18);background:rgba(0,0,0,.25);color:var(--cream);font-size:15px;width:100%}
+.f:focus{outline:none;border-color:var(--y)}
+select.f option{background:#222}
+.btn{padding:8px 16px;border-radius:999px;border:0;background:var(--y);color:#1B1714;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:none;border:1px solid rgba(247,242,231,.25);color:var(--cream);font-weight:600}
+.btn.red{background:none;border:1px solid rgba(229,138,122,.5);color:var(--red);font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.msg{margin-top:10px;font-size:13.5px;color:var(--green)}
+.msg.err{color:var(--red)}
+.list{display:grid;gap:0}
+.it{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--hair)}
+.it:last-child{border-bottom:0}
+.it .who{flex:1;min-width:200px}
+.it .who b{display:block;font-weight:600;word-break:break-all}
+.it .who span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--hair);color:var(--dimmer)}
+.tag.hot{border-color:rgba(253,224,44,.5);color:var(--y)}
+.empty{color:var(--dimmer);font-size:14px;padding:6px 0}
+.sample{display:flex;gap:16px;align-items:center;margin-top:14px}
+.qr{width:150px;background:#fff;border-radius:10px;padding:5px;line-height:0;flex:none}
+.qr svg{width:100%;height:auto}
+.sample p{margin:0;color:var(--dim);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .f{flex:1;min-width:200px}
+code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;word-break:break-all}
+.st{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dimmer)}
+.dot.on{background:var(--green)}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.sample{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<h1>Quản trị khóa Hoa khô</h1>
+<div class="top"><span id="me">Đang tải…</span><span class="sp"></span><a href="khoa-hoa-kho.html">Trang khóa học</a><button class="btn ghost" type="button" id="reload">Tải lại</button></div>
+
+<div class="card" id="gate" hidden><p id="gateMsg"></p><a class="btn" href="khoa-hoa-kho.html" style="text-decoration:none;display:inline-block">Mở trang khóa học để đăng nhập</a></div>
+
+<div id="main" hidden>
+<div class="card">
+  <h2>Chờ kích hoạt</h2>
+  <p>Mở app ngân hàng, thấy tiền vào đúng số tiền và nội dung thì bấm Kích hoạt. Học viên báo "đã chuyển" nằm trên cùng.</p>
+  <div class="list" id="waiting"></div>
+</div>
+
+<div class="card" id="unmatchedCard" hidden>
+  <h2>Tiền vào chưa khớp đơn</h2>
+  <p>SePay báo có tiền vào nhưng không mở được khóa học (sai nội dung, thiếu tiền hoặc đơn đã hủy). Tìm học viên rồi kích hoạt tay.</p>
+  <div class="list" id="unmatched"></div>
+</div>
+
+<div class="card">
+  <h2>Thêm học viên bằng tay</h2>
+  <p>Dùng khi học viên trả tiền mặt hoặc chuyển khoản không ghi nội dung. Họ đăng nhập bằng đúng email này là vào học được.</p>
+  <div class="row"><input class="f" id="addEmail" type="email" placeholder="email học viên"><button class="btn" type="button" id="addBtn">Kích hoạt</button></div>
+</div>
+
+<div class="card">
+  <h2>Học viên đã kích hoạt</h2>
+  <div class="list" id="enrolled"></div>
+</div>
+
+<div class="card">
+  <h2>Học phí và tài khoản nhận tiền</h2>
+  <p>Mã QR trên trang khóa học lấy thông tin từ đây. Lưu xong, quét thử mã mẫu bên dưới bằng app ngân hàng (không cần chuyển) để chắc đúng tên chủ tài khoản.</p>
+  <form id="setForm">
+    <div class="grid">
+      <label>Học phí (đồng)<input class="f" id="sPrice" inputmode="numeric" placeholder="ví dụ 1500000" required></label>
+      <label>Ngân hàng<select class="f" id="sBank" required><option value="">Chọn ngân hàng…</option></select></label>
+      <label>Số tài khoản<input class="f" id="sAcc" inputmode="numeric" required></label>
+      <label>Tên chủ tài khoản (viết hoa không dấu)<input class="f" id="sName" placeholder="NGUYEN VAN A" required></label>
+    </div>
+    <div style="margin-top:12px"><button class="btn" id="saveBtn">Lưu</button></div>
+    <div class="msg" id="setMsg"></div>
+  </form>
+  <div class="sample" id="sample" hidden><div class="qr" id="sampleQr"></div><p id="sampleTxt"></p></div>
+</div>
+
+<div class="card">
+  <h2>Tự động</h2>
+  <div class="st"><i class="dot" id="dSepay"></i><span id="tSepay"></span></div>
+  <div class="st"><i class="dot" id="dMail"></i><span id="tMail"></span></div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var tok=localStorage.getItem('nr_hoakho_session')||'';
+var money=function(n){return Number(n||0).toLocaleString('vi-VN')+'đ';};
+var when=function(t){return t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';};
+var VIA={admin:'bạn kích hoạt',manual:'thêm tay',sepay:'SePay tự động'};
+function api(body){
+  return fetch('/api/admin',{method:body?'POST':'GET',headers:Object.assign({'Authorization':'Bearer '+tok},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){d._status=r.status;return d;});});
+}
+function gate(msg){$('main').hidden=true;$('gate').hidden=false;$('gateMsg').textContent=msg;$('me').textContent='';}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function item(title,sub,tags,buttons){
+  var it=el('div','it'),w=el('div','who');w.appendChild(el('b',null,title));w.appendChild(el('span',null,sub));it.appendChild(w);
+  (tags||[]).forEach(function(t){it.appendChild(el('span','tag'+(t[1]?' hot':''),t[0]));});
+  (buttons||[]).forEach(function(b){var x=el('button','btn'+(b.cls?' '+b.cls:''),b.label);x.type='button';x.addEventListener('click',function(){if(b.confirm&&!confirm(b.confirm))return;x.disabled=true;act(b.body);});it.appendChild(x);});
+  return it;
+}
+function fill(box,items,emptyTxt){box.innerHTML='';if(!items.length)box.appendChild(el('div','empty',emptyTxt));items.forEach(function(i){box.appendChild(i);});}
+function act(body){return api(body).then(function(d){if(d.error){alert(d.error);}show(d);});}
+
+function show(d){
+  if(d._status===401){gate('Bạn chưa đăng nhập hoặc phiên đã hết hạn.');return;}
+  if(d._status===403){gate('Email '+(d.email||'này')+' không phải quản trị viên. Email quản trị được đặt ở biến ADMIN_EMAILS trên Netlify.');return;}
+  if(!d.settings){if(d.error)alert(d.error);return;}
+  $('gate').hidden=true;$('main').hidden=false;$('me').textContent='Quản trị: '+(d.admins||[]).join(', ');
+  fill($('waiting'),d.waiting.map(function(o){
+    var rep=o.status==='reported';
+    return item(o.email,o.code+' · '+money(o.amount)+' · '+(rep?'báo đã chuyển '+when(o.reportedAt):'đăng ký '+when(o.createdAt)),
+      [[rep?'Báo đã chuyển':'Chưa chuyển',rep]],
+      [{label:'Kích hoạt',body:{action:'activate',email:o.email,code:o.code},confirm:'Bạn đã thấy '+money(o.amount)+' với nội dung '+o.code+' trong tài khoản? Kích hoạt cho '+o.email+'?'},
+       {label:'Hủy',cls:'ghost',body:{action:'cancel',code:o.code},confirm:'Hủy đơn '+o.code+'?'}]);
+  }),'Chưa có đơn nào đang chờ.');
+  $('unmatchedCard').hidden=!d.unmatched.length;
+  var R={unmatched:'không tìm thấy mã đơn',underpaid:'chuyển thiếu tiền','cancelled-order':'đơn đã hủy'};
+  fill($('unmatched'),d.unmatched.map(function(t){
+    return item(money(t.amount)+(t.email?' · '+t.email:''),(t.when||when(t.at))+' · '+(R[t.result]||t.result)+' · "'+t.content+'"',[],
+      t.email&&t.result!=='cancelled-order'?[{label:'Vẫn kích hoạt',body:{action:'activate',email:t.email,code:t.code},confirm:'Kích hoạt cho '+t.email+'?'}]:[]);
+  }),'');
+  var rows=d.enrolled.map(function(u){
+    return item(u.email,'mở ngày '+when(u.enrolledAt)+' · '+(VIA[u.via]||u.via||''),[],[{label:'Thu hồi',cls:'red',body:{action:'revoke',email:u.email},confirm:'Khóa quyền học của '+u.email+'? Tiến độ học vẫn được giữ.'}]);
+  });
+  d.legacy.forEach(function(e){rows.push(item(e,'trong biến BUYER_EMAILS trên Netlify (sửa ở đó)',[['Cũ']]));});
+  fill($('enrolled'),rows,'Chưa có học viên.');
+  var s=d.settings,sel=$('sBank');
+  if(sel.options.length<2)d.banks.forEach(function(b){var o=el('option',null,b[1]);o.value=b[0];sel.appendChild(o);});
+  if(document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){
+    $('sPrice').value=s.price?Number(s.price).toLocaleString('vi-VN'):'';sel.value=s.bankBin||'';$('sAcc').value=s.accountNo||'';$('sName').value=s.accountName||'';
+  }
+  $('sample').hidden=!d.sample;
+  if(d.sample){$('sampleQr').innerHTML=d.sample.qr;$('sampleTxt').textContent='Mã mẫu: '+d.sample.bank+' · '+d.sample.accountNo+' · '+d.sample.accountName+' · '+money(d.sample.amount)+'. Nội dung mẫu HKMAUTHU. Mỗi học viên sẽ có nội dung riêng.';}
+  $('dSepay').className='dot'+(d.sepay?' on':'');
+  $('tSepay').textContent=d.sepay?'SePay đang bật: tiền vào đúng nội dung và đủ số tiền thì khóa học tự mở. Địa chỉ webhook: '+location.origin+'/api/sepay':'SePay chưa bật: bạn kích hoạt tay ở mục Chờ kích hoạt.';
+  $('dMail').className='dot'+(d.mail?' on':'');
+  $('tMail').textContent=d.mail?'Email đang bật: học viên đăng nhập được bằng mã email, bạn nhận email khi có người báo đã chuyển khoản.':'Email chưa bật: học viên đăng nhập bằng nút Google.';
+}
+function load(){if(!tok)return gate('Bạn chưa đăng nhập.');api().then(show).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.');});}
+$('reload').addEventListener('click',load);
+$('addBtn').addEventListener('click',function(){
+  var e=$('addEmail').value.trim();if(!e)return;
+  if(!confirm('Kích hoạt khóa học cho '+e+'?'))return;
+  act({action:'activate',email:e}).then(function(){$('addEmail').value='';});
+});
+$('setForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var b=$('saveBtn');b.disabled=true;$('setMsg').textContent='';
+  api({action:'settings',price:$('sPrice').value,bankBin:$('sBank').value,accountNo:$('sAcc').value,accountName:$('sName').value}).then(function(d){
+    b.disabled=false;
+    if(d.error){$('setMsg').className='msg err';$('setMsg').textContent=d.error;return;}
+    document.activeElement.blur();$('setMsg').className='msg';$('setMsg').textContent='Đã lưu.';show(d);
+  }).catch(function(){b.disabled=false;});
+});
+setInterval(function(){if(!document.hidden&&!$('main').hidden&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT')load();},60000);
+load();
+})();
+</script>
+</body>
+</html>

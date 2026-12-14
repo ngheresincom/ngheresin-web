@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resin hoa khô Phổ Cập – Nghề Resin</title>
-<meta name="description" content="Khóa học online Resin hoa khô Phổ Cập của Nghề Resin: 12 bài học, từ hoa khô đến khối epoxy, mở lần lượt từng bài.">
+<meta name="description" content="Khóa học online Resin hoa khô Phổ Cập của Nghề Resin: 12 bài học, từ hoa khô đến khối epoxy. Đăng ký, chuyển khoản và học ngay trên web.">
 <meta name="theme-color" content="#16120E">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="logo-xoay.png">
@@ -83,6 +83,33 @@ details.qa p{margin:0 0 16px;color:var(--dim);font-size:14.5px;line-height:1.75}
 .zalo{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--y);color:#1B1714;font-weight:700;font-size:14px;text-decoration:none;transition:transform .18s}
 .zalo:hover{transform:translateY(-2px)}
 .foot{margin-top:64px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer)}
+.gate .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--hair)}
+input.f{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:1px solid rgba(247,242,231,.18);background:rgba(0,0,0,.25);color:var(--cream);font:inherit;font-size:15px}
+input.f::placeholder{color:var(--dimmer)}
+input.f:focus{outline:none;border-color:var(--y)}
+.btn{padding:10px 18px;border-radius:999px;border:0;background:var(--y);color:#1B1714;font-weight:700;font-size:14px;white-space:nowrap}
+.btn.ghost{background:none;border:1px solid rgba(247,242,231,.25);color:var(--cream);font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.note{margin:8px 0 0!important;font-size:13px!important;color:var(--dimmer)!important}
+.buy{display:none;margin-top:28px;padding:20px;border:1px solid rgba(253,224,44,.28);border-radius:14px;background:var(--card)}
+.buy.on{display:block}
+.buy h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.buy p{margin:0 0 12px;color:var(--dim);font-size:14.5px}
+.price{font-size:26px;font-weight:700;color:var(--y);margin:2px 0 12px}
+.pay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
+.qr{background:#fff;border-radius:12px;padding:6px;line-height:0}
+.qr svg{width:100%;height:auto}
+.rows{display:grid;gap:8px;font-size:14px}
+.rows div{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:7px}
+.rows span{color:var(--dimmer);font-size:12.5px;white-space:nowrap}
+.rows b{font-weight:600;text-align:right;word-break:break-all}
+.rows b.hl{color:var(--y);font-family:'IBM Plex Mono',monospace;letter-spacing:.06em}
+.cp{background:none;border:1px solid var(--hair);border-radius:999px;color:var(--dim);font-size:11px;padding:2px 8px;margin-left:6px}
+.cp:hover{color:var(--y);border-color:rgba(253,224,44,.4)}
+.wait{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(127,179,142,.1);color:var(--green);font-size:14px}
+@media (max-width:600px){.pay{grid-template-columns:1fr}.qr{max-width:240px;margin:0 auto}}
 @media (max-width:600px){
 .shell{padding:24px 18px 56px}
 .kicker{margin-top:32px}
@@ -108,10 +135,52 @@ details.qa p{margin:0 0 16px;color:var(--dim);font-size:14.5px;line-height:1.75}
 <p class="lead">Học quy trình làm sản phẩm từ hoa khô đến khối epoxy. Cho bạn kiến thức căn bản nhưng vững vàng để bắt đầu.</p>
 <div class="prog"><div class="bar"><i id="barFill"></i></div><b id="progTxt">0/12 hoàn thành</b></div>
 <div class="gate" id="gate">
-  <p id="gateMsg">Đăng nhập bằng email Google bạn đã dùng khi mua khóa học để vào học.</p>
-  <div id="gBtn"></div>
+  <p id="gateMsg">Đăng nhập bằng email để đăng ký hoặc vào học.</p>
+  <div id="signin">
+    <div id="gBtn"></div>
+    <form id="mailForm" hidden>
+      <div class="or">hoặc nhận mã qua email</div>
+      <div class="row"><input class="f" id="mailIn" type="email" autocomplete="email" placeholder="email của bạn" required><button class="btn" id="mailBtn">Gửi mã</button></div>
+    </form>
+    <form id="codeForm" hidden>
+      <p class="note" id="codeNote"></p>
+      <div class="row"><input class="f" id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 số trong email" required><button class="btn" id="codeBtn">Đăng nhập</button></div>
+      <p class="note"><button type="button" class="cp" id="codeBack">Đổi email / gửi lại mã</button></p>
+    </form>
+  </div>
 </div>
-<div class="who" id="who"><span id="whoTxt"></span><button type="button" id="logout">Đăng xuất</button></div>
+<div class="who" id="who"><span id="whoTxt"></span><a id="adminLink" href="quan-tri.html" hidden style="color:var(--y)">Quản trị</a><button type="button" id="logout">Đăng xuất</button></div>
+
+<div class="buy" id="buy">
+  <div id="buyStart">
+    <h3>Đăng ký khóa học</h3>
+    <p>Học phí trọn khóa 12 bài, xem lại không giới hạn và được hỗ trợ 3 tháng.</p>
+    <div class="price" id="price"></div>
+    <button class="btn" type="button" id="orderBtn">Đăng ký và chuyển khoản</button>
+    <p class="note" id="buyErr"></p>
+  </div>
+  <div id="buyPay" hidden>
+    <h3>Chuyển khoản để mở khóa học</h3>
+    <p>Quét mã bằng app ngân hàng, hoặc chuyển tay theo thông tin bên dưới. <b style="color:var(--cream)">Giữ đúng nội dung chuyển khoản</b> để xưởng nhận ra bạn.</p>
+    <div class="pay">
+      <div class="qr" id="qr"></div>
+      <div class="rows">
+        <div><span>Ngân hàng</span><b id="pBank"></b></div>
+        <div><span>Số tài khoản</span><b><i id="pAcc" style="font-style:normal"></i><button class="cp" type="button" data-copy="pAcc">Chép</button></b></div>
+        <div><span>Chủ tài khoản</span><b id="pName"></b></div>
+        <div><span>Số tiền</span><b><i id="pAmt" style="font-style:normal"></i><button class="cp" type="button" data-copy="pAmtRaw">Chép</button></b></div>
+        <div><span>Nội dung</span><b class="hl"><i id="pCode" style="font-style:normal"></i><button class="cp" type="button" data-copy="pCode">Chép</button></b></div>
+        <i id="pAmtRaw" hidden></i>
+      </div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" type="button" id="paidBtn">Tôi đã chuyển khoản</button></div>
+    <div class="wait" id="waitMsg" hidden>Xưởng đã nhận được báo của bạn. Khi tiền về và được xác nhận, trang này tự mở khóa học, bạn không cần làm gì thêm.</div>
+  </div>
+  <div id="buyHold" hidden>
+    <h3>Khóa học đang tạm khóa</h3>
+    <p>Email này đã thanh toán nhưng quyền học đang tạm khóa. Bạn nhắn Zalo cho xưởng để được mở lại.</p>
+  </div>
+</div>
 </header>
 
 <div class="player" id="player"></div>
@@ -148,46 +217,105 @@ details.qa p{margin:0 0 16px;color:var(--dim);font-size:14.5px;line-height:1.75}
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
-var DONE_AT=0.9, TOKEN_KEY='nr_hoakho_gid';
-var tok=sessionStorage.getItem(TOKEN_KEY)||'';
-var lessons=[], cur=-1, sent={}, stream=null;
+var DONE_AT=0.9, TOKEN_KEY='nr_hoakho_session', MSG_SIGNIN='Đăng nhập bằng email để đăng ký hoặc vào học.';
+try{sessionStorage.removeItem('nr_hoakho_gid');}catch(e){}
+var tok=localStorage.getItem(TOKEN_KEY)||'';
+var lessons=[], cur=-1, sent={}, stream=null, poll=null, access=false, mailEmail='';
 /* Danh sách tên bài để hiện trước khi đăng nhập (máy chủ gửi danh sách thật sau khi đăng nhập) */
 var PREVIEW=['Vật liệu, dụng cụ và an toàn','Chọn và chuẩn bị hoa khô','Tỉ lệ pha resin','Khuôn và cách sắp hoa','Đổ lớp đầu tiên','Các cách xử lý bọt','Đổ các lớp tiếp theo','Tháo khuôn','Mài thô','Các cách đánh bóng','Lỗi thường gặp và cách sửa','Hoàn thiện và bảo quản'].map(function(t,i){return{n:i+1,title:'Bài '+(i+1)+' — '+t,done:false,unlocked:false};});
+var money=function(n){return Number(n).toLocaleString('vi-VN')+'đ';};
 
-function api(path,body){
-  return fetch(path,{method:body?'POST':'GET',headers:Object.assign({'Authorization':'Bearer '+tok},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+function api(path,body,noAuth){
+  var h={};if(tok&&!noAuth)h['Authorization']='Bearer '+tok;if(body)h['Content-Type']='application/json';
+  return fetch(path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined})
     .then(function(r){return r.json().catch(function(){return{};}).then(function(d){d._status=r.status;return d;});});
 }
-function gate(msg,isErr,showBtn){
+function gate(msg,isErr,showSignin){
   $('gate').style.display='';$('gateMsg').textContent=msg;$('gateMsg').className=isErr?'err':'';
-  $('gBtn').style.display=showBtn===false?'none':'';
+  $('signin').style.display=showSignin===false?'none':'';
 }
-function signedIn(email){
-  $('gate').style.display='none';$('who').classList.add('on');$('whoTxt').textContent='Đang học với '+email;
-}
+function setSession(s){tok=s;localStorage.setItem(TOKEN_KEY,s);}
 function logout(){
-  tok='';sessionStorage.removeItem(TOKEN_KEY);lessons=[];cur=-1;stopPlayer();
-  $('who').classList.remove('on');gate('Đăng nhập bằng email Google bạn đã dùng khi mua khóa học để vào học.');render();
+  tok='';localStorage.removeItem(TOKEN_KEY);lessons=[];cur=-1;access=false;stopPlayer();stopPoll();
+  $('who').classList.remove('on');$('buy').classList.remove('on');$('adminLink').hidden=true;
+  showMailStep(1);gate(MSG_SIGNIN);render();
   if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
 }
 function handle(d){
   if(d._status===401){logout();gate('Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại nhé.',true);return false;}
-  if(d._status===403&&d.email&&!lessons.length){tok='';sessionStorage.removeItem(TOKEN_KEY);gate('Email '+d.email+' chưa có trong danh sách học viên. Nếu bạn đã mua khóa, nhắn Zalo cho xưởng để được thêm vào.',true);return false;}
+  if(d._status===403&&access){load();return false;} /* quyền học vừa bị thay đổi */
   return true;
 }
-function loadLessons(){
+
+/* Sau khi đăng nhập: có quyền thì hiện bài học, chưa có thì hiện phần đăng ký */
+function load(){
   return api('/api/lessons').then(function(d){
     if(!handle(d))return;
     if(d.error){gate('Chưa tải được bài học: '+d.error,true,false);return;}
-    lessons=d.lessons;signedIn(d.email);render();
+    $('gate').style.display='none';$('who').classList.add('on');
+    $('whoTxt').textContent=(d.access?'Đang học với ':'Đã đăng nhập: ')+d.email;
+    $('adminLink').hidden=!d.admin;
+    access=!!d.access;lessons=d.lessons||[];
+    if(access){$('buy').classList.remove('on');stopPoll();}else showBuy(d);
+    render();
   }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true,false);});
 }
-function onCredential(res){tok=res.credential;sessionStorage.setItem(TOKEN_KEY,tok);loadLessons();}
+function showBuy(d){
+  $('buy').classList.add('on');
+  var o=d.order;
+  $('buyStart').hidden=!!(o&&d.pay);$('buyPay').hidden=!(o&&d.pay);$('buyHold').hidden=!(o&&o.status==='paid');
+  if(o&&o.status==='paid'){$('buyStart').hidden=true;$('buyPay').hidden=true;stopPoll();return;}
+  if(o&&d.pay){fillPay(d.pay,o);}
+  else{
+    $('price').textContent=d.price?money(d.price):'';
+    $('orderBtn').disabled=!d.price;
+    $('buyErr').textContent=d.price?'':'Xưởng đang cập nhật học phí. Bạn nhắn Zalo cho xưởng để đăng ký.';
+  }
+}
+function fillPay(p,o){
+  $('buyStart').hidden=true;$('buyPay').hidden=false;
+  $('qr').innerHTML=p.qr;$('pBank').textContent=p.bank;$('pAcc').textContent=p.accountNo;$('pName').textContent=p.accountName;
+  $('pAmt').textContent=money(p.amount);$('pAmtRaw').textContent=String(p.amount);$('pCode').textContent=p.code;
+  var rep=o.status==='reported';$('paidBtn').hidden=rep;$('waitMsg').hidden=!rep;
+  startPoll(rep?15000:30000);
+}
+function startPoll(ms){stopPoll();poll=setInterval(function(){if(!document.hidden)load();},ms);}
+function stopPoll(){if(poll){clearInterval(poll);poll=null;}}
+$('orderBtn').addEventListener('click',function(){
+  var b=this;b.disabled=true;$('buyErr').textContent='';
+  api('/api/order',{action:'open'}).then(function(d){
+    b.disabled=false;if(!handle(d))return;
+    if(d.access)return load();
+    if(d.error){$('buyErr').textContent=d.error;return;}
+    fillPay(d.pay,d.order);$('buy').scrollIntoView({behavior:'smooth',block:'start'});
+  }).catch(function(){b.disabled=false;$('buyErr').textContent='Lỗi mạng, bạn thử lại nhé.';});
+});
+$('paidBtn').addEventListener('click',function(){
+  var b=this;b.disabled=true;
+  api('/api/order',{action:'paid'}).then(function(d){
+    b.disabled=false;if(!handle(d))return;
+    if(d.access)return load();
+    if(d.error){alert(d.error);return;}
+    $('paidBtn').hidden=true;$('waitMsg').hidden=false;startPoll(15000);
+  }).catch(function(){b.disabled=false;});
+});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=$(b.getAttribute('data-copy')).textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép';},1500);}).catch(function(){prompt('Chép nội dung này:',t);});
+  });
+});
 
 /* Đăng nhập Google */
-function initGoogle(){
+function onCredential(res){
+  api('/api/login',{google:res.credential},true).then(function(d){
+    if(d.session){setSession(d.session);load();}else gate(d.error||'Chưa đăng nhập được, bạn thử lại nhé.',true);
+  }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true);});
+}
+function initSignin(){
   fetch('/api/config').then(function(r){return r.json();}).then(function(c){
-    if(!c.googleClientId){gate('Trang chưa cài đăng nhập Google (thiếu GOOGLE_CLIENT_ID).',true,false);return;}
+    $('mailForm').hidden=!c.emailLogin;
+    if(!c.googleClientId){if(!c.emailLogin)gate('Trang chưa cài đăng nhập (thiếu GOOGLE_CLIENT_ID).',true,false);return;}
     (function wait(){
       if(!(window.google&&google.accounts&&google.accounts.id))return setTimeout(wait,150);
       google.accounts.id.initialize({client_id:c.googleClientId,callback:onCredential,auto_select:true});
@@ -196,6 +324,28 @@ function initGoogle(){
     })();
   }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true,false);});
 }
+
+/* Đăng nhập bằng mã gửi qua email */
+function showMailStep(step){
+  $('codeForm').hidden=step!==2;$('gBtn').style.display=step===2?'none':'';
+  if(step===2){$('mailForm').hidden=true;}else{fetch('/api/config').then(function(r){return r.json();}).then(function(c){$('mailForm').hidden=!c.emailLogin;}).catch(function(){});}
+}
+$('mailForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var b=$('mailBtn');b.disabled=true;mailEmail=$('mailIn').value.trim();
+  api('/api/login',{email:mailEmail},true).then(function(d){
+    b.disabled=false;
+    if(d.sent){$('codeNote').textContent='Đã gửi mã 6 số tới '+mailEmail+'. Không thấy thì xem thư mục Spam/Quảng cáo.';$('codeIn').value='';showMailStep(2);$('codeIn').focus();gate(MSG_SIGNIN);}
+    else gate(d.error||'Chưa gửi được mã.',true);
+  }).catch(function(){b.disabled=false;gate('Lỗi mạng, bạn thử lại nhé.',true);});
+});
+$('codeForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var b=$('codeBtn');b.disabled=true;
+  api('/api/login',{email:mailEmail,code:$('codeIn').value.trim()},true).then(function(d){
+    b.disabled=false;
+    if(d.session){setSession(d.session);showMailStep(1);load();}else gate(d.error||'Mã chưa đúng.',true);
+  }).catch(function(){b.disabled=false;gate('Lỗi mạng, bạn thử lại nhé.',true);});
+});
+$('codeBack').addEventListener('click',function(){showMailStep(1);gate(MSG_SIGNIN);});
 
 /* Trình phát Cloudflare Stream */
 function stopPlayer(){$('player').innerHTML='';$('player').classList.remove('on');$('now').classList.remove('on');stream=null;}
@@ -238,13 +388,13 @@ function render(){
   $('barFill').style.width=(total?dc/total*100:0)+'%';
   var ul=$('list');ul.innerHTML='';
   list.forEach(function(ep,i){
-    var un=ep.unlocked,done=ep.done,active=lessons.length&&i===cur;
+    var un=ep.unlocked,done=ep.done,active=access&&i===cur;
     var li=document.createElement('li'),b=document.createElement('button');
     b.type='button';
     b.className='ep'+(done?' done':'')+(active?' active':'')+(!un?' locked':'')+(un&&!done&&!active?' next':'');
     b.disabled=!un;
     var badge=done?CHECK+'<span class="lbl">Đã xong</span>':active?PLAY+'<span class="lbl">Đang xem</span>':un?PLAY+'<span class="lbl">Xem</span>':LOCK+'<span class="lbl">Khóa</span>';
-    var sub=!lessons.length?'Đăng nhập để học':un?(done?'Có thể xem lại':'Sẵn sàng xem'):'Xem xong bài '+(ep.n-1)+' để mở';
+    var sub=!tok||!lessons.length?'Đăng nhập để học':!access?'Mở sau khi đăng ký':un?(done?'Có thể xem lại':'Sẵn sàng xem'):'Xem xong bài '+(ep.n-1)+' để mở';
     b.innerHTML='<span class="num">'+(done?CHECK:(un?ep.n:LOCK))+'</span><span><span class="ttl"></span><span class="sub">'+sub+'</span></span><span class="badge">'+badge+'</span>';
     b.querySelector('.ttl').textContent=ep.title;
     b.addEventListener('click',function(){play(i);});
@@ -252,8 +402,8 @@ function render(){
   });
 }
 $('logout').addEventListener('click',logout);
-render();initGoogle();
-if(tok)loadLessons();
+render();initSignin();
+if(tok)load();
 })();
 </script>
 </body>

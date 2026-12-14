@@ -1,10 +1,11 @@
-import { json, authenticate, loadProgress, saveProgress, isUnlocked, findLesson, signStreamToken, streamIframeUrl, LINK_TTL_SECONDS } from "../lib/course.mjs";
+import { loadProgress, saveProgress, isUnlocked, findLesson, signStreamToken, streamIframeUrl, LINK_TTL_SECONDS } from "../lib/course.mjs";
+import { json, fail, requireLearner } from "../lib/dang-ky.mjs";
 
 // Kiểm tra quyền rồi ký link Cloudflare Stream hết hạn sau 5 phút.
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Dùng POST" }, 405);
   try {
-    const user = await authenticate(req);
+    const user = await requireLearner(req);
     const { n } = await req.json().catch(() => ({}));
     const lesson = findLesson(n);
     if (!lesson) return json({ error: "Không có bài này" }, 404);
@@ -16,7 +17,7 @@ export default async (req) => {
     const url = streamIframeUrl(signStreamToken(lesson.video));
     return json({ n: lesson.n, title: lesson.title, iframe: url, expiresIn: LINK_TTL_SECONDS });
   } catch (e) {
-    return json({ error: e.message, email: e.email }, e.status || 500);
+    return fail(e);
   }
 };
 

@@ -1,10 +1,11 @@
-import { json, authenticate, loadProgress, saveProgress, findLesson, canComplete, lessonView } from "../lib/course.mjs";
+import { loadProgress, saveProgress, findLesson, canComplete, lessonView } from "../lib/course.mjs";
+import { json, fail, requireLearner } from "../lib/dang-ky.mjs";
 
 // Trình phát báo đã xem 90% -> máy chủ kiểm tra rồi mới ghi "đã xong".
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Dùng POST" }, 405);
   try {
-    const user = await authenticate(req);
+    const user = await requireLearner(req);
     const { n } = await req.json().catch(() => ({}));
     const lesson = findLesson(n);
     if (!lesson) return json({ error: "Không có bài này" }, 404);
@@ -17,7 +18,7 @@ export default async (req) => {
     }
     return json({ lessons: lessonView(prog, user.role) });
   } catch (e) {
-    return json({ error: e.message, email: e.email }, e.status || 500);
+    return fail(e);
   }
 };
 

@@ -1,8 +1,15 @@
 {
-  "name": "ngheresin-khoa-hoc",
+  "name": "ngheresin-web",
   "private": true,
   "type": "module",
+  "scripts": {
+    "cloudflare-setup": "node scripts/cloudflare-setup.mjs"
+  },
   "dependencies": {
-    "@netlify/blobs": "latest"
+    "@netlify/blobs": "^10.7.13",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

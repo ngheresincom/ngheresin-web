@@ -156,7 +156,8 @@ input.f:focus{outline:none;border-color:var(--y)}
     <h3>Đăng ký khóa học</h3>
     <p>Học phí trọn khóa 12 bài, xem lại không giới hạn và được hỗ trợ 3 tháng.</p>
     <div class="price" id="price"></div>
-    <button class="btn" type="button" id="orderBtn">Đăng ký và chuyển khoản</button>
+    <p id="promo" hidden style="color:var(--y);margin:-6px 0 14px;font-size:13.5px">Ưu đãi nhân dịp năm mới 2027</p>
+    <button class="btn" type="button" id="orderBtn">Đăng nhập và đăng ký học</button>
     <p class="note" id="buyErr"></p>
   </div>
   <div id="buyPay" hidden>
@@ -209,7 +210,7 @@ input.f:focus{outline:none;border-color:var(--y)}
 
 <div class="help"><p>Cần hỗ trợ khi học?</p><a class="zalo" href="https://zalo.me/0392961629" target="_blank" rel="noopener">Nhắn Zalo 0392 961 629</a></div>
 
-<footer class="foot"><span>© 2026 Nghề Resin</span></footer>
+<footer class="foot"><span>© 2026 Nghề Resin · <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></span></footer>
 </div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -221,7 +222,9 @@ var DONE_AT=0.9, TOKEN_KEY='nr_hoakho_session', MSG_SIGNIN='Đăng nhập bằng
 try{sessionStorage.removeItem('nr_hoakho_gid');}catch(e){}
 var tok=localStorage.getItem(TOKEN_KEY)||'';
 var lessons=[], cur=-1, sent={}, stream=null, poll=null, access=false, mailEmail='';
-/* Danh sách tên bài để hiện trước khi đăng nhập (máy chủ gửi danh sách thật sau khi đăng nhập) */
+var pubPrice=0, wantBuy=false; /* học phí công khai; wantBuy: bấm đăng ký khi chưa đăng nhập */
+/* Tên bài tạm, được thay bằng tên bài trong course.mjs ngay khi trang tải xong */
+var LIST_PRICE=1390000; /* giá gốc: hiện gạch ngang khi học phí đang giảm */
 var PREVIEW=['Vật liệu, dụng cụ và an toàn','Chọn và chuẩn bị hoa khô','Tỉ lệ pha resin','Khuôn và cách sắp hoa','Đổ lớp đầu tiên','Các cách xử lý bọt','Đổ các lớp tiếp theo','Tháo khuôn','Mài thô','Các cách đánh bóng','Lỗi thường gặp và cách sửa','Hoàn thiện và bảo quản'].map(function(t,i){return{n:i+1,title:'Bài '+(i+1)+' — '+t,done:false,unlocked:false};});
 var money=function(n){return Number(n).toLocaleString('vi-VN')+'đ';};
 
@@ -237,8 +240,8 @@ function gate(msg,isErr,showSignin){
 function setSession(s){tok=s;localStorage.setItem(TOKEN_KEY,s);}
 function logout(){
   tok='';localStorage.removeItem(TOKEN_KEY);lessons=[];cur=-1;access=false;stopPlayer();stopPoll();
-  $('who').classList.remove('on');$('buy').classList.remove('on');$('adminLink').hidden=true;
-  showMailStep(1);gate(MSG_SIGNIN);render();
+  $('who').classList.remove('on');$('adminLink').hidden=true;wantBuy=false;
+  showMailStep(1);gate(MSG_SIGNIN);render();showPublicBuy();
   if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();
 }
 function handle(d){
@@ -256,7 +259,7 @@ function load(){
     $('whoTxt').textContent=(d.access?'Đang học với ':'Đã đăng nhập: ')+d.email;
     $('adminLink').hidden=!d.admin;
     access=!!d.access;lessons=d.lessons||[];
-    if(access){$('buy').classList.remove('on');stopPoll();}else showBuy(d);
+    if(access){$('buy').classList.remove('on');stopPoll();wantBuy=false;}else{showBuy(d);if(wantBuy){wantBuy=false;if(!d.order&&d.price)$('orderBtn').click();}}
     render();
   }).catch(function(){gate('Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.',true,false);});
 }
@@ -267,10 +270,19 @@ function showBuy(d){
   if(o&&o.status==='paid'){$('buyStart').hidden=true;$('buyPay').hidden=true;stopPoll();return;}
   if(o&&d.pay){fillPay(d.pay,o);}
   else{
-    $('price').textContent=d.price?money(d.price):'';
-    $('orderBtn').disabled=!d.price;
-    $('buyErr').textContent=d.price?'':'Xưởng đang cập nhật học phí. Bạn nhắn Zalo cho xưởng để đăng ký.';
+    setPrice(d.price);
   }
+}
+function setPrice(p){
+  $('price').innerHTML=p?(p<LIST_PRICE?'<s class="was">'+money(LIST_PRICE)+'</s> ':'')+money(p):'';$('promo').hidden=!(p&&p<LIST_PRICE);
+  $('orderBtn').disabled=!p;
+  $('buyErr').textContent=p?'':'Xưởng đang cập nhật học phí. Bạn nhắn Zalo cho xưởng để đăng ký.';
+}
+/* Chưa đăng nhập: vẫn hiện khung học phí và nút đăng ký */
+function showPublicBuy(){
+  if(tok)return;
+  $('buy').classList.add('on');$('buyStart').hidden=false;$('buyPay').hidden=true;$('buyHold').hidden=true;
+  setPrice(pubPrice);
 }
 function fillPay(p,o){
   $('buyStart').hidden=true;$('buyPay').hidden=false;
@@ -282,6 +294,7 @@ function fillPay(p,o){
 function startPoll(ms){stopPoll();poll=setInterval(function(){if(!document.hidden)load();},ms);}
 function stopPoll(){if(poll){clearInterval(poll);poll=null;}}
 $('orderBtn').addEventListener('click',function(){
+  if(!tok){wantBuy=true;gate('Đăng nhập bằng Google hoặc email bên dưới, xong trang sẽ tự tiếp tục đăng ký học.');$('gate').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var b=this;b.disabled=true;$('buyErr').textContent='';
   api('/api/order',{action:'open'}).then(function(d){
     b.disabled=false;if(!handle(d))return;
@@ -315,6 +328,8 @@ function onCredential(res){
 function initSignin(){
   fetch('/api/config').then(function(r){return r.json();}).then(function(c){
     $('mailForm').hidden=!c.emailLogin;
+    pubPrice=Number(c.price)||0;showPublicBuy();
+    if(c.lessons&&c.lessons.length){PREVIEW=c.lessons.map(function(l){return{n:l.n,title:l.title,done:false,unlocked:false};});if(!lessons.length)render();}
     if(!c.googleClientId){if(!c.emailLogin)gate('Trang chưa cài đăng nhập (thiếu GOOGLE_CLIENT_ID).',true,false);return;}
     (function wait(){
       if(!(window.google&&google.accounts&&google.accounts.id))return setTimeout(wait,150);

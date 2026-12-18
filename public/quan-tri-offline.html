@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị đăng ký khóa Biển offline – Nghề Resin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<link rel="icon" type="image/png" href="logo-xoay.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#16120E;--cream:#F7F2E7;--dim:rgba(247,242,231,.62);--dimmer:rgba(247,242,231,.4);--hair:rgba(247,242,231,.09);--card:rgba(247,242,231,.03);--y:#FDE02C;--green:#7FB38E;--red:#E58A7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.shell{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.kicker{margin:0 0 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.dim{color:var(--dim)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.stats div{padding:10px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--card)}
+.stats b{display:block;font-size:20px;color:var(--y)}
+.stats span{font-size:12px;color:var(--dimmer)}
+.card{margin-top:12px;padding:14px 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.card.confirmed{border-color:rgba(127,179,142,.45)}
+.card.paid{border-color:rgba(253,224,44,.45)}
+.card.cancelled{opacity:.5}
+.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top b{font-size:16px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--hair);color:var(--dim)}
+.tag.paid{color:var(--y);border-color:rgba(253,224,44,.45)}
+.tag.confirmed{color:var(--green);border-color:rgba(127,179,142,.45)}
+.code{margin-left:auto;font-family:'IBM Plex Mono',monospace;color:var(--y)}
+.info{margin-top:6px;font-size:14px;color:var(--dim)}
+.info a{color:var(--cream)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:7px 14px;border-radius:999px;border:0;background:var(--y);color:#1B1714;font-weight:700;font-size:13px}
+.btn.ghost{background:none;border:1px solid rgba(247,242,231,.25);color:var(--cream);font-weight:600}
+.btn:disabled{opacity:.5}
+.msg{margin-top:20px;padding:16px;border:1px solid var(--hair);border-radius:14px}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="shell">
+<p class="kicker">Quản trị · khóa offline</p>
+<h1>Đăng ký khóa Biển Epoxy resin – Chuyên sâu</h1>
+<p class="dim" id="sub">27–31/12/2026 · tối đa 5 học viên</p>
+<div id="out"></div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var tok=localStorage.getItem('nr_hoakho_session')||'';
+var LBL={new:'Mới đăng ký',paid:'Báo đã cọc',confirmed:'Đã nhận cọc',cancelled:'Đã hủy'};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var t=function(ms){return ms?new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';};
+function api(body){
+  var h={'Authorization':'Bearer '+tok};if(body)h['Content-Type']='application/json';
+  return fetch('/api/dang-ky-offline'+(body?'':'?list=1'),{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){d._status=r.status;return d;});});
+}
+function needLogin(msg){
+  $('out').innerHTML='<div class="msg"><p class="err">'+esc(msg)+'</p><p class="dim">Đăng nhập bằng email quản trị ở <a href="/khoa-bien">trang khóa Biển online</a> hoặc <a href="/khoa-hoa-kho">trang khóa Hoa khô</a>, rồi mở lại trang này.</p></div>';
+}
+function render(d){
+  if(d._status===401||d._status===403||!tok){needLogin(d.error||'Bạn chưa đăng nhập.');return;}
+  if(d.error){$('out').innerHTML='<p class="err">'+esc(d.error)+'</p>';return;}
+  var act=d.list.filter(function(r){return r.status!=='cancelled';});
+  var h='<div class="stats"><div><b>'+d.confirmed+'/'+d.seats+'</b><span>đã nhận cọc</span></div>'+
+    '<div><b>'+act.filter(function(r){return r.status==='paid';}).length+'</b><span>báo đã cọc, chờ kiểm tra</span></div>'+
+    '<div><b>'+act.filter(function(r){return r.status==='new';}).length+'</b><span>mới đăng ký</span></div></div>'+
+    '<p class="dim" style="font-size:13px">Hạn đăng ký: '+t(d.closesAt)+'. Trang khóa học hiện “Còn X/5 chỗ”, chỉ tính các bạn đã nhận cọc.</p>';
+  if(!d.list.length)h+='<div class="msg dim">Chưa có ai đăng ký.</div>';
+  d.list.slice().reverse().forEach(function(r){
+    h+='<div class="card '+r.status+'"><div class="top"><b>'+esc(r.name)+'</b><span class="tag '+r.status+'">'+LBL[r.status]+'</span><span class="code">'+esc(r.code)+'</span></div>'+
+      '<div class="info"><a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a> · <a href="https://zalo.me/'+esc(r.phone)+'" target="_blank" rel="noopener">Zalo</a>'+(r.email?' · '+esc(r.email):'')+
+      '<br>Đi từ: '+esc(r.from||'–')+' · Xe đón sân bay Huế: '+(r.pickup?'<b style="color:var(--cream)">Có</b>':'Không')+' · Chỗ ở: '+(r.stay?'<b style="color:var(--cream)">Có</b>':'Không')+
+      (r.note?'<br>Ghi chú: '+esc(r.note):'')+'<br><span style="color:var(--dimmer)">Đăng ký '+t(r.createdAt)+(r.paidAt?' · báo cọc '+t(r.paidAt):'')+'</span></div><div class="acts">'+
+      (r.status!=='confirmed'&&r.status!=='cancelled'?'<button class="btn" data-c="'+esc(r.code)+'" data-s="confirmed">Đã nhận cọc</button>':'')+
+      (r.status==='confirmed'?'<button class="btn ghost" data-c="'+esc(r.code)+'" data-s="new">Bỏ xác nhận cọc</button>':'')+
+      (r.status!=='cancelled'?'<button class="btn ghost" data-c="'+esc(r.code)+'" data-s="cancelled">Hủy</button>':'<button class="btn ghost" data-c="'+esc(r.code)+'" data-s="new">Mở lại</button>')+
+      '</div></div>';
+  });
+  $('out').innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-c]');if(!b)return;
+  if(b.getAttribute('data-s')==='cancelled'&&!confirm('Hủy đăng ký '+b.getAttribute('data-c')+'?'))return;
+  b.disabled=true;
+  api({action:'set',code:b.getAttribute('data-c'),status:b.getAttribute('data-s')}).then(function(d){if(d.error)alert(d.error);load();});
+});
+function load(){if(!tok){needLogin('Bạn chưa đăng nhập.');return;}api().then(render).catch(function(){$('out').innerHTML='<p class="err">Chưa tải được, thử lại sau.</p>';});}
+load();
+})();
+</script>
+</body>
+</html>

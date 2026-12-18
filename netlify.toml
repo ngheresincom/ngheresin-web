@@ -17,3 +17,22 @@
     Cache-Control = "no-cache"
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
+
+[[headers]]
+  for = "/khoa-bien.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/khoa-bien"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/quan-tri-bien.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"

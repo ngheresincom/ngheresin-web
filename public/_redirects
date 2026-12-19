@@ -1,0 +1,8 @@
+# Ba trang quản trị cũ tự chuyển sang trang quản lý chung (quan-ly.html).
+# Muốn dùng lại trang cũ thì xóa các dòng dưới đây.
+/quan-tri.html          /quan-ly.html  302!
+/quan-tri               /quan-ly.html  302!
+/quan-tri-bien.html     /quan-ly.html  302!
+/quan-tri-bien          /quan-ly.html  302!
+/quan-tri-offline.html  /quan-ly.html  302!
+/quan-tri-offline       /quan-ly.html  302!

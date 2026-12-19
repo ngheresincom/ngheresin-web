@@ -1,4 +1,4 @@
-// Đăng ký giữ chỗ khóa OFFLINE "Biển Epoxy resin – Chuyên sâu" (27–31/12/2026, tại xưởng).
+// Đăng ký giữ chỗ khóa OFFLINE "Biển Epoxy resin – Chuyên sâu" (3–7/1/2027, tại xưởng; dời từ 27–31/12/2026 ngày 19/12).
 // Không cần đăng nhập: học viên điền form, nhận mã cọc + mã QR chuyển khoản 3.000.000đ.
 // Xưởng xem danh sách và xác nhận cọc ở trang quan-tri-offline.html.
 // File này chỉ đọc các file sẵn có (dang-ky.mjs, vietqr.mjs), không sửa gì của khóa online.
@@ -9,12 +9,12 @@ import { vietQrPayload, qrSvg, bankName } from "./vietqr.mjs";
 // ---- Thông tin khóa. Mở khóa mới: đổi ngày, hạn đăng ký, và đổi "store" sang tên kho mới. ----
 export const KHOA = {
   name: "Khóa học Biển Epoxy resin – Chuyên sâu",
-  dates: "27–31/12/2026",
+  dates: "3–7/1/2027",
   seats: 5, // tối đa 5 học viên
   fee: 12_000_000, // học phí
   deposit: 3_000_000, // cọc giữ chỗ mỗi người
-  closesAt: Date.parse("2026-12-25T23:59:59+07:00"), // hạn đăng ký: trước khóa học ít nhất 2 ngày
-  store: "offline-bien-2612",
+  closesAt: Date.parse("2027-01-01T23:59:59+07:00"), // hạn đăng ký: trước khóa học ít nhất 2 ngày
+  store: "offline-bien-2612", // giữ tên kho cũ để không mất các đăng ký đã có
   prefix: "OB",
 };
 

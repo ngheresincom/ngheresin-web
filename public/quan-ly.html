@@ -28,6 +28,7 @@ h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
 .btn.ghost{background:none;border:1px solid rgba(247,242,231,.25);color:var(--cream);font-weight:600}
 .btn.red{background:none;border:1px solid rgba(229,138,122,.5);color:var(--red);font-weight:600}
 .btn:disabled{opacity:.5;cursor:wait}
+.btn.off,.btn.off:disabled{background:rgba(247,242,231,.12);color:rgba(247,242,231,.45);opacity:1;cursor:not-allowed}
 .gate{margin-top:22px;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
 .gate p{margin:0 0 10px;color:var(--dim)}
 .gate .err{color:var(--red)}
@@ -203,7 +204,8 @@ function item(title,sub,tags,buttons,extraCls){
   it.appendChild(w);
   (tags||[]).forEach(function(t){a.appendChild(el('span','tag'+(t[1]?' '+t[1]:''),t[0]));});
   (buttons||[]).forEach(function(b){
-    var x=el('button','btn'+(b.cls?' '+b.cls:''),b.label);x.type='button';
+    var x=el('button','btn'+(b.cls?' '+b.cls:'')+(b.off?' off':''),b.label);x.type='button';
+    if(b.off){x.disabled=true;if(b.why)x.title=b.why;a.appendChild(x);return;}
     x.addEventListener('click',function(){if(b.confirm&&!confirm(b.confirm))return;x.disabled=true;b.run();});
     a.appendChild(x);
   });
@@ -279,7 +281,8 @@ function renderOnline(id){
     var rep=o.status==='reported';
     return item(o.email,o.code+' · '+money(o.amount)+' · '+(rep?'báo đã chuyển '+when(o.reportedAt):'đăng ký '+when(o.createdAt)),
       [[rep?'Báo đã chuyển':'Chưa chuyển',rep?'hot':'']],
-      [{label:'Kích hoạt',run:function(){act(id,{action:'activate',email:o.email,code:o.code});},confirm:'Bạn đã thấy '+money(o.amount)+' với nội dung '+o.code+' trong tài khoản? Kích hoạt khóa '+c.name+' cho '+o.email+'?'},
+      /* Nút Kích hoạt chỉ bấm được khi học viên đã bấm "Tôi đã chuyển khoản" */
+      [{label:'Kích hoạt',off:!rep,why:'Học viên chưa bấm "Tôi đã chuyển khoản". Trả tiền mặt thì dùng mục Thêm học viên bằng tay.',run:function(){act(id,{action:'activate',email:o.email,code:o.code});},confirm:'Bạn đã thấy '+money(o.amount)+' với nội dung '+o.code+' trong tài khoản? Kích hoạt khóa '+c.name+' cho '+o.email+'?'},
        {label:'Hủy',cls:'ghost',run:function(){act(id,{action:'cancel',code:o.code});},confirm:'Hủy đơn '+o.code+'?'}]);
   }),'Chưa có đơn nào đang chờ.');
   var rows=d.enrolled.map(function(u){
@@ -352,7 +355,8 @@ function offlineItem(r){
   if(r.note)sub.push('Ghi chú: '+r.note);
   sub.push(r.code+' · đăng ký '+when(r.createdAt)+(r.paidAt?' · báo cọc '+when(r.paidAt):''));
   var btns=[];
-  if(r.status==='new'||r.status==='paid')btns.push({label:'Đã nhận cọc',run:function(){setOffline(r.code,'confirmed');},confirm:'Bạn đã thấy tiền cọc của '+r.name+' trong tài khoản?'});
+  /* Nút Đã nhận cọc chỉ bấm được khi học viên đã bấm "Tôi đã chuyển khoản cọc" (có paidAt, kể cả khi bạn từng bỏ xác nhận) */
+  if(r.status==='new'||r.status==='paid')btns.push({label:'Đã nhận cọc',off:!r.paidAt,why:'Học viên chưa bấm "Tôi đã chuyển khoản cọc".',run:function(){setOffline(r.code,'confirmed');},confirm:'Bạn đã thấy tiền cọc của '+r.name+' trong tài khoản?'});
   if(r.status==='confirmed')btns.push({label:'Bỏ xác nhận cọc',cls:'ghost',run:function(){setOffline(r.code,'new');}});
   if(r.status!=='cancelled')btns.push({label:'Hủy',cls:'ghost',run:function(){setOffline(r.code,'cancelled');},confirm:'Hủy đăng ký '+r.code+' của '+r.name+'?'});
   else btns.push({label:'Mở lại',cls:'ghost',run:function(){setOffline(r.code,'new');}});

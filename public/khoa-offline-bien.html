@@ -26,6 +26,9 @@ a{color:inherit}
 .back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--dim);font-size:14px;transition:color .16s}
 .back img{width:28px;height:28px}
 .back:hover{color:var(--y)}
+.mgr{float:right;margin-top:2px;padding:4px 12px;border-radius:999px;border:1px solid rgba(253,224,44,.55);color:var(--y);text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.mgr:hover{background:var(--y);color:#1B1714}
+.mgr[hidden]{display:none}
 .kicker{margin:44px 0 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
 h1{margin:0 0 14px;font-size:clamp(28px,5vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
 .lead{margin:0;color:var(--dim);font-size:15.5px;line-height:1.75;max-width:540px}
@@ -137,6 +140,7 @@ input.f:focus,textarea.f:focus{outline:none;border-color:var(--y)}
 <div class="space" aria-hidden="true"><div class="neb a"></div><div class="neb b"></div></div>
 <div class="shell">
 
+<a class="mgr" id="mgrLink" href="quan-ly.html#offline" hidden>Trang quản lý</a>
 <a class="back" href="/"><img src="logo-xoay.png" alt="" onerror="this.remove()">Nghề Resin</a>
 
 <header>
@@ -425,6 +429,14 @@ if(s)api({action:'lookup',code:s.code,token:s.token}).then(function(d){
   if(d.reg&&d.reg.status!=='cancelled'){showPay(d);openPanel(false);}else{try{localStorage.removeItem(KEY);}catch(e){}}
 }).catch(function(){});
 seats();
+
+/* Nút "Trang quản lý": chỉ hiện khi máy chủ xác nhận người đang đăng nhập là email quản trị */
+(function(){
+  var t='';try{t=localStorage.getItem('nr_hoakho_session')||'';}catch(e){}
+  if(!t)return;
+  fetch('/api/la-quan-tri',{headers:{'Authorization':'Bearer '+t}}).then(function(r){return r.json();})
+    .then(function(d){if(d&&d.admin===true)$('mgrLink').hidden=false;}).catch(function(){});
+})();
 })();
 </script>
 </body>

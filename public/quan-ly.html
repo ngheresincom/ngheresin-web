@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang quản lý khóa học – Nghề Resin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<link rel="icon" type="image/png" href="logo-xoay.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--bg:#16120E;--cream:#F7F2E7;--dim:rgba(247,242,231,.62);--dimmer:rgba(247,242,231,.4);--hair:rgba(247,242,231,.09);--card:rgba(247,242,231,.03);--y:#FDE02C;--green:#7FB38E;--red:#E58A7A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+a{color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.shell{max-width:1440px;margin:0 auto;padding:28px 20px 64px}
+.head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.head .t{flex:1;min-width:240px}
+.kicker{margin:0 0 4px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+h1{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.me{margin:4px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dimmer);word-break:break-all}
+.btn{padding:7px 14px;border-radius:999px;border:0;background:var(--y);color:#1B1714;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:none;border:1px solid rgba(247,242,231,.25);color:var(--cream);font-weight:600}
+.btn.red{background:none;border:1px solid rgba(229,138,122,.5);color:var(--red);font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.gate{margin-top:22px;padding:18px 20px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+.gate p{margin:0 0 10px;color:var(--dim)}
+.gate .err{color:var(--red)}
+/* hàng chung phía trên các cột */
+.shared{margin-top:16px;padding:14px 16px;border:1px solid rgba(229,138,122,.35);border-radius:14px;background:var(--card)}
+.shared h3{margin:0 0 2px}
+/* các cột */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin-top:14px}
+.col{border:1px solid var(--hair);border-radius:16px;background:var(--card);padding:14px;min-width:0;scroll-margin-top:12px;transition:border-color .3s}
+.col.flash{border-color:var(--y)!important}
+/* 3 cột nền đậm dần từ trái sang phải; chữ phụ sáng hơn một chút để vẫn dễ đọc trên nền đậm */
+.col{--dimmer:rgba(247,242,231,.56);--dim:rgba(247,242,231,.74)}
+.col:nth-child(1){background:#1D1813;border-color:rgba(253,224,44,.12)}
+.col:nth-child(2){background:#272018;border-color:rgba(253,224,44,.2)}
+.col:nth-child(3){background:#32291B;border-color:rgba(253,224,44,.3)}
+.ch .kind{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+.ch h2{margin:2px 0 2px;font-size:19px;letter-spacing:-.01em;line-height:1.3}
+.ch a{font-size:12.5px;color:var(--dim)}
+.ch a:hover{color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.stats div{padding:8px 10px;border:1px solid var(--hair);border-radius:10px;background:rgba(0,0,0,.18);min-width:0}
+.stats b{display:block;font-size:17px;line-height:1.3;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats b.hot{color:var(--y)}
+.stats span{display:block;font-size:11px;line-height:1.35;color:var(--dimmer)}
+.box{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+.box h3,.box summary{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+.box summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.box summary::-webkit-details-marker{display:none}
+.box summary::before{content:'+';font-size:14px;width:12px;color:var(--dim)}
+.box[open] summary::before{content:'–'}
+.box summary .sum{margin-left:auto;text-transform:none;letter-spacing:0;color:var(--dim);font-size:12px}
+.hint{margin:3px 0 6px;color:var(--dimmer);font-size:12.5px}
+.it{padding:8px 10px;margin-top:6px;border:1px solid rgba(247,242,231,.16);border-radius:10px;background:rgba(0,0,0,.28)}
+.it:first-child{margin-top:4px}
+.it .who b{display:block;font-weight:600;font-size:14px;word-break:break-all}
+.it .who span{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer);word-break:break-word}
+.it .who a{color:var(--cream)}
+.it .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.it .acts:empty{display:none}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--hair);color:var(--dimmer)}
+.tag.hot{border-color:rgba(253,224,44,.5);color:var(--y)}
+.tag.ok{border-color:rgba(127,179,142,.5);color:var(--green)}
+.it.off{opacity:.5}
+.empty{color:var(--dimmer);font-size:13.5px;padding:4px 0}
+.more{margin-top:6px;background:none;border:0;padding:0;color:var(--dim);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.f{padding:8px 11px;border-radius:10px;border:1px solid rgba(247,242,231,.18);background:rgba(0,0,0,.25);color:var(--cream);font-size:14.5px;width:100%;min-width:0}
+.f:focus{outline:none;border-color:var(--y)}
+select.f option{background:#222}
+.row{display:flex;gap:6px;margin-top:8px}
+.row .f{flex:1}
+label{display:grid;gap:3px;font-size:12px;color:var(--dimmer);margin-top:8px}
+.msg{margin-top:8px;font-size:13px;color:var(--green)}
+.msg.err{color:var(--red)}
+.sample{display:flex;gap:12px;align-items:center;margin-top:12px}
+.qr{width:120px;background:#fff;border-radius:10px;padding:5px;line-height:0;flex:none}
+.qr svg{width:100%;height:auto}
+.sample p{margin:0;color:var(--dim);font-size:12.5px}
+.colerr{margin-top:12px;color:var(--red);font-size:14px}
+.foot{margin-top:18px;display:grid;gap:4px}
+.st{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dimmer);flex:none;margin-top:6px}
+.dot.on{background:var(--green)}
+code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:rgba(0,0,0,.35);padding:1px 5px;border-radius:6px;word-break:break-all}
+@media (max-width:1000px){
+  .shell{padding:16px 10px 48px}
+  h1{font-size:20px}
+  .cols{gap:6px}
+  .col{padding:9px 8px;border-radius:12px}
+  .ch h2{font-size:14px}
+  .ch .kind{font-size:9px;letter-spacing:.06em}
+  .ch a{font-size:11px}
+  .stats{grid-template-columns:1fr;gap:4px;margin-top:8px}
+  .stats div{padding:4px 7px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .stats b{font-size:14px}
+  .stats span{font-size:10.5px}
+  .hint{display:none}
+  .box{margin-top:9px;padding-top:9px}
+  .box h3,.box summary{font-size:9.5px;letter-spacing:.06em}
+  .box summary .sum{font-size:10.5px}
+  .it{padding:6px 7px;margin-top:5px;border-radius:8px}
+  .it .who b{font-size:12px}
+  .it .who span{font-size:10px}
+  .it .acts{gap:4px;margin-top:4px}
+  .btn{padding:4px 9px;font-size:11.5px}
+  .tag{font-size:9px;padding:0 5px}
+  .f{font-size:16px;padding:6px 8px}
+  .row{flex-direction:column}
+  .sample{flex-direction:column;align-items:flex-start}
+  .qr{width:100%;max-width:120px}
+  .sample p{font-size:10.5px}
+  .empty{font-size:11.5px}
+  .more{font-size:11px}
+  .foot .st{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="head">
+  <div class="t"><p class="kicker">Nghề Resin · Quản lý</p><h1>Trang quản lý khóa học</h1><p class="me" id="me">Đang tải…</p></div>
+  <button class="btn ghost" type="button" id="reload">Tải lại</button>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <p class="err" id="gateMsg"></p>
+  <p>Đăng nhập bằng email quản trị ở một trang khóa học, rồi mở lại trang này.</p>
+  <a class="btn" href="khoa-bien.html" style="text-decoration:none;display:inline-block">Trang khóa Biển online</a>
+  <a class="btn ghost" href="khoa-hoa-kho.html" style="text-decoration:none;display:inline-block;margin-left:6px">Trang khóa Hoa khô</a>
+</div>
+
+<div id="main" hidden>
+  <div class="shared" id="unmatchedBox" hidden>
+    <h3 class="kicker" style="margin:0">Tiền vào chưa khớp đơn</h3>
+    <p class="hint">SePay báo có tiền vào nhưng chưa mở được khóa (sai nội dung, thiếu tiền hoặc đơn đã hủy). Tìm học viên rồi kích hoạt tay.</p>
+    <div id="unmatched"></div>
+  </div>
+
+  <main class="cols" id="cols">
+    <section class="col" id="hoa-kho"></section>
+    <section class="col" id="bien"></section>
+    <section class="col" id="offline"></section>
+  </main>
+
+  <div class="foot">
+    <div class="st"><i class="dot" id="dSepay"></i><span id="tSepay"></span></div>
+    <div class="st"><i class="dot" id="dMail"></i><span id="tMail"></span></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var tok='';try{tok=localStorage.getItem('nr_hoakho_session')||'';}catch(e){}
+var money=function(n){return Number(n||0).toLocaleString('vi-VN')+'đ';};
+var when=function(t){return t?new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';};
+var VIA={admin:'bạn kích hoạt',manual:'thêm tay',sepay:'SePay tự động'};
+var SHOW=3; /* mỗi danh sách hiện 3 người mới nhất, bấm "Xem thêm" để hiện hết */
+
+/* Hai khóa online dùng chung /api/admin (khóa biển thêm ?khoa=bien); khóa offline dùng /api/dang-ky-offline. */
+var ONLINE={
+  'hoa-kho':{khoa:'',name:'Resin hoa khô Phổ Cập',kind:'Khóa online',page:'khoa-hoa-kho.html',prefix:'HK'},
+  'bien':{khoa:'bien',name:'Tranh biển Epoxy',kind:'Khóa online · 21 bài',page:'khoa-bien.html',prefix:'TB'}
+};
+var data={},showAll={};
+
+function api(path,body){
+  var h={'Authorization':'Bearer '+tok};if(body)h['Content-Type']='application/json';
+  return fetch(path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){d._status=r.status;return d;});})
+    .catch(function(){return{_status:0,error:'Không kết nối được máy chủ'};});
+}
+var adminPath=function(id){return '/api/admin'+(ONLINE[id].khoa?'?khoa='+ONLINE[id].khoa:'');};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function q(col,r){return col.querySelector('[data-r="'+r+'"]');}
+function fill(box,items,emptyTxt){box.innerHTML='';if(!items.length&&emptyTxt)box.appendChild(el('div','empty',emptyTxt));items.forEach(function(i){box.appendChild(i);});}
+/* Danh sách gọn: hiện SHOW dòng đầu, nút "Xem thêm" mở phần còn lại, "Thu gọn" đóng lại */
+function fillShort(box,key,items,emptyTxt){
+  var open=showAll[key]||items.length<=SHOW;
+  fill(box,open?items:items.slice(0,SHOW),emptyTxt);
+  if(items.length>SHOW){
+    var m=el('button','more',open?'Thu gọn':'Xem thêm '+(items.length-SHOW)+' người');m.type='button';
+    m.addEventListener('click',function(){showAll[key]=!open;fillShort(box,key,items,emptyTxt);});
+    box.appendChild(m);
+  }
+}
+/* Một dòng: tên, dòng phụ, nhãn, nút. Nút: {label, cls, confirm, run} */
+function item(title,sub,tags,buttons,extraCls){
+  var it=el('div','it'+(extraCls?' '+extraCls:'')),w=el('div','who'),a=el('div','acts');
+  w.appendChild(el('b',null,title));
+  (Array.isArray(sub)?sub:[sub]).forEach(function(s){if(s)w.appendChild(s.nodeType?s:el('span',null,s));});
+  it.appendChild(w);
+  (tags||[]).forEach(function(t){a.appendChild(el('span','tag'+(t[1]?' '+t[1]:''),t[0]));});
+  (buttons||[]).forEach(function(b){
+    var x=el('button','btn'+(b.cls?' '+b.cls:''),b.label);x.type='button';
+    x.addEventListener('click',function(){if(b.confirm&&!confirm(b.confirm))return;x.disabled=true;b.run();});
+    a.appendChild(x);
+  });
+  it.appendChild(a);
+  return it;
+}
+function gate(msg){$('main').hidden=true;$('gate').hidden=false;$('gateMsg').textContent=msg;$('me').textContent='';}
+
+/* ---------------- Cột khóa online ---------------- */
+function buildOnline(id){
+  var c=ONLINE[id],col=$(id);
+  col.innerHTML=
+    '<div class="ch"><span class="kind"></span><h2></h2><a target="_blank" rel="noopener">Trang khóa ↗</a></div>'+
+    '<div class="stats"><div><b data-r="nWait"></b><span>chờ</span></div><div><b data-r="nEnr"></b><span>học viên</span></div><div><b data-r="nPrice"></b><span>học phí</span></div></div>'+
+    '<div data-r="err" class="colerr" hidden></div>'+
+    '<div class="box"><h3>Chờ kích hoạt</h3><p class="hint">Thấy tiền vào đúng số tiền và nội dung thì bấm Kích hoạt. Ai báo "đã chuyển" nằm trên cùng.</p><div data-r="waiting"></div></div>'+
+    '<div class="box"><h3>Học viên đã kích hoạt</h3><div data-r="enrolled"></div></div>'+
+    '<details class="box"><summary>Thêm học viên bằng tay</summary><p class="hint">Khi học viên trả tiền mặt hoặc chuyển khoản không ghi nội dung. Họ đăng nhập bằng đúng email này là vào học được.</p>'+
+      '<div class="row"><input class="f" data-r="addEmail" type="email" placeholder="email học viên"><button class="btn" type="button" data-r="addBtn">Kích hoạt</button></div></details>'+
+    '<details class="box" data-r="setBox"><summary>Học phí và tài khoản<span class="sum" data-r="priceSum"></span></summary>'+
+      '<p class="hint">Mã QR trên trang khóa học lấy thông tin từ đây. Lưu xong, quét thử mã mẫu bằng app ngân hàng (không cần chuyển).</p>'+
+      '<form data-r="setForm">'+
+        '<label>Học phí (đồng)<input class="f" data-r="sPrice" inputmode="numeric" placeholder="ví dụ 1500000" required></label>'+
+        '<label>Ngân hàng<select class="f" data-r="sBank" required><option value="">Chọn ngân hàng…</option></select></label>'+
+        '<label>Số tài khoản<input class="f" data-r="sAcc" inputmode="numeric" required></label>'+
+        '<label>Tên chủ tài khoản (viết hoa không dấu)<input class="f" data-r="sName" placeholder="NGUYEN VAN A" required></label>'+
+        '<div style="margin-top:10px"><button class="btn" data-r="saveBtn">Lưu</button></div>'+
+        '<div class="msg" data-r="setMsg"></div>'+
+      '</form>'+
+      '<div class="sample" data-r="sample" hidden><div class="qr" data-r="sampleQr"></div><p data-r="sampleTxt"></p></div>'+
+    '</details>';
+  col.querySelector('.kind').textContent=c.kind;
+  col.querySelector('h2').textContent=c.name;
+  col.querySelector('.ch a').href=c.page;
+  var form=q(col,'setForm');
+  form.addEventListener('input',function(){form.dataset.dirty='1';});
+  form.addEventListener('change',function(){form.dataset.dirty='1';});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();var b=q(col,'saveBtn'),m=q(col,'setMsg');b.disabled=true;m.textContent='';
+    api(adminPath(id),{action:'settings',price:q(col,'sPrice').value,bankBin:q(col,'sBank').value,accountNo:q(col,'sAcc').value,accountName:q(col,'sName').value}).then(function(d){
+      b.disabled=false;
+      if(d.error){m.className='msg err';m.textContent=d.error;return;}
+      delete form.dataset.dirty;m.className='msg';m.textContent='Đã lưu.';onOnline(id,d);
+    });
+  });
+  q(col,'addBtn').addEventListener('click',function(){
+    var inp=q(col,'addEmail'),e=inp.value.trim();if(!e)return;
+    if(!confirm('Kích hoạt khóa '+c.name+' cho '+e+'?'))return;
+    act(id,{action:'activate',email:e}).then(function(d){if(!d.error)inp.value='';});
+  });
+}
+function act(id,body){
+  return api(adminPath(id),body).then(function(d){if(d.error)alert(d.error);onOnline(id,d);return d;});
+}
+function onOnline(id,d){
+  if(d._status===401||d._status===403)return load();
+  if(d.settings){data[id]=d;renderOnline(id);renderShared();return;}
+  api(adminPath(id)).then(function(d2){if(d2.settings){data[id]=d2;renderOnline(id);renderShared();}});
+}
+function renderOnline(id){
+  var d=data[id],c=ONLINE[id],col=$(id),err=q(col,'err');
+  if(!d||!d.settings){
+    err.hidden=false;err.textContent='Chưa tải được dữ liệu khóa này'+(d&&d.error?': '+d.error:'')+(d&&d._status?' (mã '+d._status+')':'')+'. Bấm Tải lại.';
+    return;
+  }
+  err.hidden=true;
+  if(d.course&&d.course.name)col.querySelector('h2').textContent=d.course.name;
+  var waitN=d.waiting.length,repN=d.waiting.filter(function(o){return o.status==='reported';}).length;
+  q(col,'nWait').textContent=waitN;q(col,'nWait').className=repN?'hot':'';
+  q(col,'nEnr').textContent=d.enrolled.length+d.legacy.length;
+  q(col,'nPrice').textContent=d.settings.price?money(d.settings.price):'chưa đặt';
+  fillShort(q(col,'waiting'),id+'-wait',d.waiting.map(function(o){
+    var rep=o.status==='reported';
+    return item(o.email,o.code+' · '+money(o.amount)+' · '+(rep?'báo đã chuyển '+when(o.reportedAt):'đăng ký '+when(o.createdAt)),
+      [[rep?'Báo đã chuyển':'Chưa chuyển',rep?'hot':'']],
+      [{label:'Kích hoạt',run:function(){act(id,{action:'activate',email:o.email,code:o.code});},confirm:'Bạn đã thấy '+money(o.amount)+' với nội dung '+o.code+' trong tài khoản? Kích hoạt khóa '+c.name+' cho '+o.email+'?'},
+       {label:'Hủy',cls:'ghost',run:function(){act(id,{action:'cancel',code:o.code});},confirm:'Hủy đơn '+o.code+'?'}]);
+  }),'Chưa có đơn nào đang chờ.');
+  var rows=d.enrolled.map(function(u){
+    return item(u.email,'mở ngày '+when(u.enrolledAt)+' · '+(VIA[u.via]||u.via||''),[],
+      [{label:'Thu hồi',cls:'red',run:function(){act(id,{action:'revoke',email:u.email});},confirm:'Khóa quyền học '+c.name+' của '+u.email+'? Tiến độ học vẫn được giữ.'}]);
+  });
+  d.legacy.forEach(function(e){rows.push(item(e,'trong biến BUYER_EMAILS trên Netlify (sửa ở đó)',[['Cũ']]));});
+  fillShort(q(col,'enrolled'),id+'-enr',rows,'Chưa có học viên.');
+  /* Học phí và tài khoản */
+  var s=d.settings,sel=q(col,'sBank'),form=q(col,'setForm');
+  if(sel.options.length<2)(d.banks||[]).forEach(function(b){var o=el('option',null,b[1]);o.value=b[0];sel.appendChild(o);});
+  q(col,'priceSum').textContent=s.price?money(s.price):'chưa đặt';
+  if(!form.dataset.dirty){q(col,'sPrice').value=s.price?Number(s.price).toLocaleString('vi-VN'):'';sel.value=s.bankBin||'';q(col,'sAcc').value=s.accountNo||'';q(col,'sName').value=s.accountName||'';}
+  q(col,'sample').hidden=!d.sample;
+  if(d.sample){q(col,'sampleQr').innerHTML=d.sample.qr;q(col,'sampleTxt').textContent='Mã mẫu: '+d.sample.bank+' · '+d.sample.accountNo+' · '+d.sample.accountName+' · '+money(d.sample.amount)+'. Nội dung mẫu '+c.prefix+'MAUTHU. Mỗi học viên có nội dung riêng.';}
+  if(!s.price||!s.accountNo)q(col,'setBox').open=true;
+}
+
+/* ---------------- Phần chung: tiền chưa khớp, SePay, email ---------------- */
+function renderShared(){
+  var d=data['hoa-kho']&&data['hoa-kho'].settings?data['hoa-kho']:(data.bien&&data.bien.settings?data.bien:null);
+  if(!d)return;
+  $('me').textContent='Quản trị: '+(d.admins||[]).join(', ');
+  var R={unmatched:'không tìm thấy mã đơn',underpaid:'chuyển thiếu tiền','cancelled-order':'đơn đã hủy'};
+  var NAME={'hoa-kho':'Hoa khô',bien:'Biển online'};
+  var list=d.unmatched||[];
+  $('unmatchedBox').hidden=!list.length;
+  fillShort($('unmatched'),'unmatched',list.map(function(t){
+    var cid=t.course==='bien'?'bien':'hoa-kho';
+    return item(money(t.amount)+(t.email?' · '+t.email:''),(t.when||when(t.at))+' · '+(R[t.result]||t.result)+(t.course?' · khóa '+NAME[cid]:'')+' · "'+t.content+'"',[],
+      t.email&&t.result!=='cancelled-order'?[{label:'Vẫn kích hoạt',run:function(){act(cid,{action:'activate',email:t.email,code:t.code}).then(load);},confirm:'Kích hoạt khóa '+ONLINE[cid].name+' cho '+t.email+'?'}]:[]);
+  }),'');
+  $('dSepay').className='dot'+(d.sepay?' on':'');
+  $('tSepay').textContent=d.sepay?'SePay đang bật: tiền vào đúng nội dung và đủ số tiền thì khóa online tự mở. Webhook: '+location.origin+'/api/sepay. Khóa offline vẫn xác nhận cọc bằng tay.':'SePay chưa bật: bạn kích hoạt tay ở mục Chờ kích hoạt của từng khóa.';
+  $('dMail').className='dot'+(d.mail?' on':'');
+  $('tMail').textContent=d.mail?'Email đang bật: học viên đăng nhập được bằng mã email, bạn nhận email khi có người báo đã chuyển khoản hoặc đăng ký khóa offline.':'Email chưa bật: học viên đăng nhập bằng nút Google, bạn không nhận email báo đơn mới.';
+}
+
+/* ---------------- Cột khóa offline ---------------- */
+var LBL={new:'Mới đăng ký',paid:'Báo đã cọc',confirmed:'Đã nhận cọc',cancelled:'Đã hủy'};
+var TONE={paid:'hot',confirmed:'ok'};
+function buildOffline(){
+  $('offline').innerHTML=
+    '<div class="ch"><span class="kind">Khóa offline · tại xưởng</span><h2>Biển Epoxy resin – Chuyên sâu</h2><a href="khoa-offline-bien.html" target="_blank" rel="noopener">Trang khóa ↗</a></div>'+
+    '<div class="stats"><div><b data-r="nConf"></b><span>đã cọc</span></div><div><b data-r="nPaid"></b><span>báo cọc</span></div><div><b data-r="nNew"></b><span>mới</span></div></div>'+
+    '<div data-r="err" class="colerr" hidden></div>'+
+    '<p class="hint" data-r="info"></p>'+
+    '<div class="box"><h3>Đăng ký</h3><p class="hint">Gọi lại xác nhận, thấy tiền cọc vào thì bấm "Đã nhận cọc". Trang khóa học chỉ tính chỗ đã nhận cọc.</p><div data-r="list"></div></div>'+
+    '<details class="box" data-r="cancelBox" hidden><summary>Đã hủy<span class="sum" data-r="nCancel"></span></summary><div data-r="cancelled"></div></details>';
+}
+function setOffline(code,status){
+  return api('/api/dang-ky-offline',{action:'set',code:code,status:status}).then(function(d){
+    if(d._status===401||d._status===403)return load();
+    if(d.error){alert(d.error);return loadOffline();}
+    data.offline=d;renderOffline();
+  });
+}
+function offlineItem(r){
+  var sub=[],phone=el('span');
+  var a=el('a',null,r.phone);a.href='tel:'+r.phone;phone.appendChild(a);
+  phone.appendChild(document.createTextNode(' · '));
+  var z=el('a',null,'Zalo');z.href='https://zalo.me/'+encodeURIComponent(r.phone);z.target='_blank';z.rel='noopener';phone.appendChild(z);
+  if(r.email)phone.appendChild(document.createTextNode(' · '+r.email));
+  sub.push(phone);
+  var more=[];
+  if(r.from)more.push('Đi từ: '+r.from);
+  if(r.pickup)more.push('Cần xe đón sân bay Huế');
+  if(r.stay)more.push('Cần hỗ trợ chỗ ở');
+  if(more.length)sub.push(more.join(' · '));
+  if(r.note)sub.push('Ghi chú: '+r.note);
+  sub.push(r.code+' · đăng ký '+when(r.createdAt)+(r.paidAt?' · báo cọc '+when(r.paidAt):''));
+  var btns=[];
+  if(r.status==='new'||r.status==='paid')btns.push({label:'Đã nhận cọc',run:function(){setOffline(r.code,'confirmed');},confirm:'Bạn đã thấy tiền cọc của '+r.name+' trong tài khoản?'});
+  if(r.status==='confirmed')btns.push({label:'Bỏ xác nhận cọc',cls:'ghost',run:function(){setOffline(r.code,'new');}});
+  if(r.status!=='cancelled')btns.push({label:'Hủy',cls:'ghost',run:function(){setOffline(r.code,'cancelled');},confirm:'Hủy đăng ký '+r.code+' của '+r.name+'?'});
+  else btns.push({label:'Mở lại',cls:'ghost',run:function(){setOffline(r.code,'new');}});
+  return item(r.name,sub,[[LBL[r.status]||r.status,TONE[r.status]||'']],btns,r.status==='cancelled'?'off':'');
+}
+function renderOffline(){
+  var d=data.offline,col=$('offline'),err=q(col,'err');
+  if(!d||!d.list){
+    err.hidden=false;err.textContent='Chưa tải được danh sách khóa offline'+(d&&d.error?': '+d.error:'')+(d&&d._status?' (mã '+d._status+')':'')+'. Bấm Tải lại.';
+    return;
+  }
+  err.hidden=true;
+  if(d.khoa&&d.khoa.name)col.querySelector('h2').textContent=d.khoa.name.replace(/^Khóa học\s+/,'');
+  var live=d.list.filter(function(r){return r.status!=='cancelled';}),gone=d.list.filter(function(r){return r.status==='cancelled';});
+  var paid=live.filter(function(r){return r.status==='paid';}).length,fresh=live.filter(function(r){return r.status==='new';}).length;
+  q(col,'nConf').textContent=d.confirmed+'/'+d.seats;
+  q(col,'nPaid').textContent=paid;q(col,'nPaid').className=paid?'hot':'';
+  q(col,'nNew').textContent=fresh;q(col,'nNew').className=fresh?'hot':'';
+  var k=d.khoa||{};
+  q(col,'info').textContent=(k.dates?k.dates+' · ':'')+'Cọc '+money(k.deposit||d.deposit)+' mỗi người · Hạn đăng ký '+when(d.closesAt)+(d.open?'':' · đã đóng đăng ký')+'. Tiền cọc vào tài khoản của khóa Hoa khô.';
+  /* Người đăng ký mới nhất lên trên cùng */
+  live.sort(function(a,b){return b.createdAt-a.createdAt;});
+  fillShort(q(col,'list'),'off-list',live.map(offlineItem),'Chưa có ai đăng ký.');
+  q(col,'cancelBox').hidden=!gone.length;q(col,'nCancel').textContent=gone.length||'';
+  fillShort(q(col,'cancelled'),'off-cancel',gone.slice().reverse().map(offlineItem),'');
+}
+function loadOffline(){return api('/api/dang-ky-offline?list=1').then(function(d){data.offline=d;renderOffline();});}
+
+/* ---------------- Tải dữ liệu ---------------- */
+var busy=false;
+function load(){
+  if(!tok){gate('Bạn chưa đăng nhập.');return Promise.resolve();}
+  if(busy)return Promise.resolve();busy=true;
+  return Promise.all([api(adminPath('hoa-kho')),api(adminPath('bien')),api('/api/dang-ky-offline?list=1')]).then(function(r){
+    busy=false;
+    var deny=r.filter(function(d){return d._status===401||d._status===403;});
+    if(deny.length===r.length||deny.some(function(d){return d._status===401;})){
+      var d=deny[0];
+      gate(d._status===401?'Bạn chưa đăng nhập hoặc phiên đã hết hạn.':'Email '+(d.email||'này')+' không phải email quản trị. Email quản trị được đặt ở biến ADMIN_EMAILS trên Netlify.');
+      return;
+    }
+    $('gate').hidden=true;$('main').hidden=false;
+    data['hoa-kho']=r[0];data.bien=r[1];data.offline=r[2];
+    renderOnline('hoa-kho');renderOnline('bien');renderOffline();renderShared();
+    if(!(r[0].settings||r[1].settings))$('me').textContent='';
+  });
+}
+
+/* Mở trang với #hoa-kho, #bien hoặc #offline (từ nút trên trang khóa học): làm nổi cột đó */
+function goCol(id){var c=$(id);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash');},1500);}
+
+buildOnline('hoa-kho');buildOnline('bien');buildOffline();
+$('reload').addEventListener('click',function(){showAll={};load();});
+var first=(location.hash||'').slice(1);
+load().then(function(){if(ONLINE[first]||first==='offline')setTimeout(function(){goCol(first);},50);});
+setInterval(function(){
+  var a=document.activeElement;
+  if(!document.hidden&&!$('main').hidden&&!(a&&(a.tagName==='INPUT'||a.tagName==='SELECT')))load();
+},60000);
+})();
+</script>
+</body>
+</html>

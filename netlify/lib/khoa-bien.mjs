@@ -17,7 +17,7 @@ export const LESSONS = [
   { n: 3, title: "Bài 3 — Hướng dẫn đổ epoxy resin lót ly", video: "cdaf27eee0a50ab5c7f61684adf968e5" },
   { n: 4, title: "Bài 4 — Làm đồng hồ sóng - tô màu", video: "b4584765e563147556acc2d6f5a4d40e" },
   { n: 5, title: "Bài 5 — Làm đồng hồ - Resin lớp 1", video: "fe09f574efdc08f2922d7fdc87fc3f42" },
-  { n: 6, title: "Bài 6 — Làm đồng hồ - đổ lớp 2 resin", video: "c50271c569a9f8e0c9ddf2d5d5bf4602" },
+  { n: 6, title: "Bài 6 — Làm đồng hồ - đổ lớp 2 resin", video: "dcf4639586b91b9b420316ff1b376ce9" },
   { n: 7, title: "Bài 7 — Làm tranh biển đơn giản - đắp cát", video: "44a0d4f999e4687f09e64eca096bb92e" },
   { n: 8, title: "Bài 8 — Tô màu tranh đơn giản", video: "1367f9eec17eec13fbe9e701924bc5f8" },
   { n: 9, title: "Bài 9 — Đổ resin tranh biển lớp 1", video: "6a3f0c78a2f6e48ab086b1d0e61da28f" },
